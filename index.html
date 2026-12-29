@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempos Descartáveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Doto:wght@700;900&display=swap">
+<style>
+/* VOICE ocasião: dossiê de exposição para curadoria e instituições, direto e seguro
+   IDEA a embalagem: faixa amarela de detergente e bucha, letra condensada de rótulo, carimbo de lote e validade
+   PICTURE o autorretrato sobre as garrafas PET em sangria total; depois as salas da exposição em perspectiva
+   COLOUR branco de galeria, preto, um amarelo de embalagem; a cor fica por conta das fotografias
+   TYPE Archivo condensada pesada (rótulo) + Archivo texto + Doto para o carimbo de lote
+   LAYOUT capa: faixa amarela com o título, foto de borda a borda, fatos em linha; seções em faixas cheias */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0d0d0d,#f3f2ec);--mut:light-dark(#55554f,#a9a8a0);
+ --line:light-dark(#0d0d0d22,#f3f2ec2e);--soft:light-dark(#f2f1ec,#191918);--y:#ffd60a;--yink:#0d0d0d;
+ --wall:light-dark(#f6f5f1,#2b2b2a);--wall2:light-dark(#e6e4de,#212120);--floor:light-dark(#b9b6ad,#3a3a37);
+ --d:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;--lot:"Doto","Courier New",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--d);overflow-x:clip}
+img{max-width:100%;display:block}a{color:inherit}p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2,h3,h4{margin:0;font-family:var(--d);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,76px)}
+h3{font-size:clamp(26px,3vw,38px)}
+h4{font-size:22px}
+.lot{font-family:var(--lot);font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+.tab{display:inline-block;background:var(--y);color:var(--yink);font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:15px;padding:3px 10px;margin-bottom:14px}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:34em}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,64px);align-items:start}
+.stack{display:grid;gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--ink);color:var(--bg);border:2px solid var(--ink);font:800 16px var(--d);font-stretch:75%;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.y{background:var(--y);color:var(--yink);border-color:var(--y)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:6px 18px;align-items:center;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+nav.top a{font-stretch:62%;font-weight:700;text-transform:uppercase;font-size:15px;text-decoration:none;padding:8px 0;flex:none}
+nav.top a.cta{background:var(--y);color:var(--yink);padding:8px 12px;margin-left:auto}
+/* capa */
+.cover{background:var(--y);color:var(--yink);padding:clamp(18px,3vw,36px) max(5vw,16px) 1px}
+.cover .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.cover h1{font-size:clamp(58px,15.5vw,250px);line-height:.8;margin:clamp(10px,2vw,24px) 0 clamp(14px,2vw,26px);letter-spacing:-.01em}
+.hero{position:relative;background:#111}
+.hero img{width:100%;height:min(62vh,640px);min-height:260px;object-fit:cover;object-position:50% 55%}
+.hero .cap{position:absolute;left:max(5vw,16px);bottom:12px;background:var(--y);color:var(--yink);padding:2px 8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:28px}
+.facts div{padding:14px 14px 14px 0;border-bottom:2px solid var(--ink)}
+.facts b{display:block;font-stretch:62%;font-weight:900;font-size:clamp(38px,4.6vw,60px);line-height:.9;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+/* blocos */
+.yb{background:var(--y);color:var(--yink)}.yb .mut{color:#3a3500}
+.kb{background:#0d0d0d;color:#f3f2ec}.kb .mut{color:#a9a8a0}
+.sf{background:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid currentColor}
+.three>div{padding:20px;border-right:2px solid currentColor;display:grid;gap:8px;align-content:start}
+.three>div:last-child{border-right:0}
+.q{font-stretch:75%;font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.15;max-width:26em}
+/* galerias */
+.jgal{display:flex;flex-wrap:wrap;gap:6px}
+.jgal figure{margin:0;flex-grow:calc(var(--r)*100);flex-basis:calc(var(--r)*190px)}
+.jgal::after{content:"";flex-grow:999}
+.ph{all:unset;display:block;cursor:zoom-in;width:100%}
+.ph img{width:100%;height:auto;object-fit:cover;background:var(--soft)}
+figure{margin:0}figcaption{font-size:12.5px;color:var(--mut);padding-top:3px}
+.mos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.mos img{aspect-ratio:3/4}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g4 img{aspect-ratio:3/4}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.g3 img{aspect-ratio:3/2}
+.g8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}.g8 img{aspect-ratio:3/4}
+.chap{display:grid;gap:22px;padding-top:clamp(36px,5vw,64px)}
+.chap>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(16px,4vw,64px);align-items:end;border-top:2px solid var(--ink);padding-top:14px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.nums div{padding:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.nums b{display:block;font-family:var(--lot);font-weight:900;font-size:clamp(26px,2.8vw,36px);line-height:1;white-space:nowrap}
+.nums span{font-size:13.5px;color:var(--mut)}
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.series article{display:grid;gap:10px;align-content:start}
+/* trajetória */
+.tl{display:grid;border-top:2px solid var(--ink)}
+.tl>div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 150px;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.tl .yr{font-family:var(--lot);font-weight:900;font-size:19px;white-space:nowrap}
+.tl img{aspect-ratio:16/9;object-fit:cover;width:150px}
+.tl .hi{background:var(--y);color:var(--yink);margin-inline:-12px;padding-inline:12px;border-bottom:0}
+.tl .hi .mut{color:#3a3500}
+/* referências */
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid currentColor;border-left:2px solid currentColor}
+.refs article{padding:18px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;display:grid;gap:8px;align-content:start}
+.refs .k{font-family:var(--lot);font-weight:900;font-size:14px;text-transform:uppercase}
+.refs p{font-size:15px}
+
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tw,72px),1fr));gap:2px}
+.wall .tile{display:block;width:100%;aspect-ratio:var(--ar,1);background-color:var(--soft);background-image:var(--sheet);background-size:calc(var(--c)*100%) calc(var(--r)*100%)}
+.wall .tile:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+.sgrid{display:grid;gap:10px}
+.gifcol{display:grid;grid-template-columns:340px minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.gifcol img{width:100%;height:auto;display:block;background:var(--soft);border:2px solid var(--ink)}
+.shead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.where{font-family:var(--lot);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+.tally{width:100%;border-collapse:collapse;font-size:15px}
+.tally th,.tally td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--ink);vertical-align:baseline}
+.tally td:nth-child(2),.tally th:nth-child(2),.conta td:nth-child(n+2),.conta th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:900}
+.tablewrap{overflow-x:auto}
+.bignum{background:var(--y);color:var(--yink);padding:clamp(16px,3vw,28px);display:grid;gap:6px;align-content:start}
+.bignum b{font-stretch:62%;font-weight:900;font-size:clamp(72px,13vw,168px);line-height:.86;letter-spacing:-.01em}
+.bignum span{font-size:17px;max-width:26em}
+.contagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,36px);align-items:start}
+.conta{width:100%;border-collapse:collapse;font-size:15px}
+.conta th,.conta td{padding:6px 0 6px 12px;border-bottom:1px solid var(--ink);text-align:left}
+.conta th:first-child,.conta td:first-child{padding-left:0}
+.conta td:last-child{font-weight:900}
+.conta tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:900}
+.rend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+.rend figure:first-child{grid-column:1/-1}
+.rend img{aspect-ratio:16/9;display:block}
+.rend figcaption{display:grid;gap:4px;font-size:14px;color:var(--ink);padding-top:8px}
+.rend figcaption div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.rend figcaption span{color:var(--mut)}
+.ficha .shot img{aspect-ratio:3/2;display:block;border-bottom:2px solid var(--ink)}
+.refs .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.refs .pair>*{display:grid;gap:5px;align-content:start;min-width:0}
+.refs .pair svg{width:100%;height:auto;aspect-ratio:3/2;border:1.5px solid currentColor;color:#ffd60a;display:block}
+.refs .pair img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.refs .pair small{font-family:var(--lot);font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+.refs .pair a{font-size:13px;color:#ffd60a}
+.refs dl{margin:0;display:grid;gap:6px;font-size:15px}.refs dt{font-family:var(--lot);font-weight:900;font-size:12px;text-transform:uppercase;color:#ffd60a}.refs dd{margin:0}
+/* expografia */
+.plan svg{width:100%;height:auto;display:block}
+.plan text{font-family:var(--d);fill:var(--ink)}
+.mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--wall2);container-type:inline-size;contain:paint;clip-path:inset(0)}
+.box{position:absolute;inset:0;transform-style:preserve-3d}
+.pl{position:absolute;backface-visibility:hidden}
+.pl.back{inset:0;background:radial-gradient(ellipse 70% 90% at 50% 0,#fff3,transparent 70%),var(--wall)}
+.pl.left{left:0;top:0;height:100%;transform-origin:left center;transform:rotateY(90deg);background:linear-gradient(90deg,var(--wall2),var(--wall))}
+.pl.right{right:0;top:0;height:100%;transform-origin:right center;transform:rotateY(-90deg);background:linear-gradient(270deg,var(--wall2),var(--wall))}
+.pl.floor{left:0;bottom:0;width:100%;transform-origin:bottom center;transform:rotateX(90deg);background:linear-gradient(0deg,#0000 0,#0002 100%),repeating-linear-gradient(90deg,#0000 0 calc(12.5% - 1px),#00000014 calc(12.5% - 1px) 12.5%),var(--floor)}
+.pl.ceil{left:0;top:0;width:100%;transform-origin:top center;transform:rotateX(-90deg);background:repeating-linear-gradient(0deg,#0000 0 24%,#0003 24% 25%),var(--wall2)}
+.wt{position:absolute;left:5%;top:7%;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;font-size:clamp(11px,3.4cqi,44px);color:var(--ink)}
+.wt small{display:block;font-family:var(--lot);font-weight:700;font-size:clamp(6px,1.05cqi,13px);letter-spacing:.04em;margin-top:.5em}
+.right .wt{left:auto;right:6%;text-align:right}
+.hang{position:absolute;left:5%;right:5%;top:22%;bottom:25%;display:flex;justify-content:center;align-items:center;gap:3%}
+.fr{flex:0 1 auto;height:84%;aspect-ratio:3/4;background:#fff;border:max(1px,.22cqi) solid #151515;padding:.9%;box-shadow:0 .9cqi 1.4cqi #0000003b;cursor:zoom-in;display:flex}
+.fr.l{aspect-ratio:3/2;height:62%}.fr.xl{aspect-ratio:16/9;height:100%}
+.fr img{width:100%;height:100%;object-fit:cover}
+.hang.grid{display:grid;grid-template-columns:repeat(10,auto);gap:1.4% 1%;top:19%;bottom:24%;align-content:center;justify-content:center}
+.hang.grid .fr{height:auto;width:5.6cqi;padding:0;border-width:max(1px,.12cqi);box-shadow:0 .3cqi .5cqi #0003}
+.left .hang.grid .fr,.right .hang.grid .fr{width:3.2cqi}
+.pan{height:100%;aspect-ratio:16/9;max-width:100%;background:var(--y);color:var(--yink);padding:4%;display:grid;align-content:center;gap:3%;box-shadow:0 .9cqi 1.4cqi #0000003b}
+.pan.k{background:#0d0d0d;color:#f3f2ec}
+.pan h5{margin:0;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(9px,3.2cqi,42px);line-height:.9}
+.pan p{font-size:clamp(5px,1.15cqi,15px);line-height:1.35}
+.pan .ng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3% 4%}
+.pan .ng b{display:block;font-family:var(--lot);font-weight:900;font-size:clamp(6px,1.7cqi,22px);line-height:1}
+.pan .ng span{font-size:clamp(4px,.8cqi,10px)}
+.door{position:absolute;left:44%;width:12%;bottom:0;height:62%;background:var(--wall2);box-shadow:inset 0 0 0 max(1px,.2cqi) #0003}
+.obj{position:absolute;bottom:0}.obj svg{display:block;width:100%;height:auto;overflow:visible}
+.obj.pick{cursor:pointer}
+.shelf{position:absolute;inset:0;background:#3b2a1c}.shelf svg{width:100%;height:100%;display:block}
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.g6 img{aspect-ratio:1}
+.zone{position:absolute;border:max(2px,.3cqi) solid #f3f2ec}
+.zone span{position:absolute;left:.8cqi;bottom:.2cqi;font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(12px,3.6cqi,46px);line-height:1;letter-spacing:.04em;color:#f3f2ec;white-space:nowrap}
+.spill{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+figure.mock figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink);padding-top:8px}
+.fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);border-left:2px solid var(--ink)}
+.ficha{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-rows:auto auto 1fr}
+.ficha .draw{background:var(--soft);padding:16px 16px 0;display:flex;align-items:flex-end;justify-content:center;gap:10px;height:210px;border-bottom:2px solid var(--ink)}
+.ficha .draw svg{height:100%;width:auto;max-width:78%;overflow:visible}
+.ficha .draw svg.p{max-width:14%;height:78%}
+.ficha .ref{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 16px 0;align-items:center}
+.ficha .ref img{width:96px;aspect-ratio:1;object-fit:cover}
+.ficha .tx{padding:12px 16px 18px;display:grid;gap:8px;align-content:start}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px}
+.ficha dt{color:var(--mut)}.ficha dd{margin:0}
+/* tabelas */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:15px;border-bottom:2px solid currentColor}
+td b{font-stretch:75%}
+.venues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.venues ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.venues li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.venues li b{font-stretch:75%;font-size:17px}
+.venues li span{font-size:14.5px;color:var(--mut)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--ink)}
+.cal div{padding:14px;border-right:2px solid var(--ink);display:grid;gap:6px;align-content:start}
+.cal div:last-child{border-right:0}
+.cal .lot{font-size:17px}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ask li{padding:10px 0;border-bottom:1px solid #0d0d0d44}
+ol,ul{margin:0}
+.src{columns:2;column-gap:40px;font-size:13.5px;padding-left:18px}
+.src li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+/* visita virtual */
+#visita{position:fixed;inset:0;z-index:50;background:#0c0c0c;color:#f3f2ec;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+#visita .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid #f3f2ec33}
+#visita .bar b{font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:20px}
+#visita .mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:0;min-height:0}
+#visita .view{display:grid;place-items:center;padding:12px;min-height:0;background:#000}
+#vstage{width:min(100%,calc((100vh - 190px)*16/9));--wall:#f6f5f1;--wall2:#e6e4de;--floor:#b9b6ad;--ink:#0d0d0d}
+#vinfo{padding:18px;border-left:1px solid #f3f2ec33;overflow:auto;display:grid;gap:12px;align-content:start}
+#vinfo h3{font-size:34px}#vinfo p{font-size:15px;color:#d9d8d0}
+#vinfo .lot{color:var(--y)}
+#vinfo ul{list-style:none;padding:0;display:grid;gap:4px;font-size:13.5px;color:#a9a8a0}
+#visita .ctl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #f3f2ec33}
+#visita .ctl button,#visita .bar button{min-height:44px;padding:8px 14px;background:transparent;color:#f3f2ec;border:2px solid #f3f2ec;font:800 15px var(--d);font-stretch:75%;text-transform:uppercase;cursor:pointer}
+#visita .ctl button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#0d0d0d}
+#visita .ctl button.go{background:var(--y);border-color:var(--y);color:#0d0d0d}
+#visita .rooms{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.lb{position:fixed;inset:0;z-index:80;background:#000000ee;display:grid;place-items:center;padding:20px}
+.lb img{max-height:82vh;max-width:100%;object-fit:contain}
+.lb #lbt{width:min(92vw,calc(80vh*var(--a,1)));aspect-ratio:var(--a,1);background-color:#1a1a19;background-repeat:no-repeat;margin:auto}
+.lb p{color:#f3f2ec;text-align:center;margin-top:10px;font-size:14px}
+.lb button{position:absolute;top:14px;right:14px;min-height:44px;padding:8px 14px;background:var(--y);border:0;font:800 15px var(--d);cursor:pointer;color:#0d0d0d}
+footer{padding:28px max(5vw,16px) 48px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.box{transition:opacity .25s}}
+@media(max-width:900px){
+ .cols,.chap>header,.venues,.ask{grid-template-columns:minmax(0,1fr)}
+ .three,.refs,.fichas,.series,.contagrid,.rend,.gifcol{grid-template-columns:minmax(0,1fr)}.three>div{border-right:0;border-bottom:2px solid currentColor}.three>div:last-child{border-bottom:0}
+ .mocks{grid-template-columns:minmax(0,1fr)}.mos{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .cal{grid-template-columns:repeat(2,minmax(0,1fr))}.cal div{border-bottom:2px solid var(--ink)}
+ #visita .mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}#vinfo{border-left:0;border-top:1px solid #f3f2ec33}
+ #vstage{width:100%}.src{columns:1}
+}
+@media(max-width:600px){
+ .gifcol figure{max-width:320px}
+ .wall{--tw:42px!important}#gboca,#gbocax,#gcat,#gtri{--tw:84px!important}.tally,.conta{font-size:13.5px}.bignum span{font-size:15.5px}
+ .g6{grid-template-columns:repeat(3,minmax(0,1fr))}.mos{grid-template-columns:repeat(5,minmax(0,1fr))}.g8{grid-template-columns:repeat(4,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tl>div{grid-template-columns:minmax(0,1fr);gap:4px}.tl img,.tl>div>span:last-child{display:none}
+ #vrooms button{padding:8px 10px;font-size:0}#vrooms button::after{content:attr(data-n);font-size:15px}#visita .bar b{font-size:16px}
+ .cal{grid-template-columns:minmax(0,1fr)}.cal div{border-right:0}
+ table{font-size:13.5px}
+}
+</style></head><body>
+
+<nav class="top" aria-label="Seções">
+ <a href="#conceito">Conceito</a><a href="#obra">Obra</a><a href="#trajetoria">Artista</a><a href="#referencias">Referências</a><a href="#expografia">Expografia</a><a href="#itinerancia">Brasil–Europa</a><a href="#proximos">Próximos passos</a>
+ <a class="cta" href="#visita">Visita virtual →</a>
+</nav>
+
+<header class="cover">
+ <div class="row"><span class="lot">Proposta de exposição · 2027</span><span class="lot">Lote 2027 · Val.: indeterminada</span></div>
+ <h1>Tempos Descartáveis</h1>
+</header>
+<div class="hero"><img src="img/casa2/pet-deitado.jpg" alt="O artista deitado sobre milhares de garrafas PET"><span class="cap lot">Alex Fisberg · 2020</span></div>
+
+<section class="band"><div class="in cols">
+ <div class="stack">
+  <p class="lede"><strong>Uma exposição sobre uma obsessão:</strong> a ideia de que nada do que jogamos fora vai embora. Em três movimentos, o plástico de uma vida volta para dentro de casa, transborda na rua e chega ao rio.</p>
+  <p>Fotografias e instalações de Alex Fisberg, feitas em São Paulo entre 2017 e 2026, para circular pelo Brasil e pela Europa a partir de 2027.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn y" href="#visita">Abrir a visita virtual</a><a class="btn o" href="#expografia">Ver as salas</a></div>
+ </div>
+ <div class="facts">
+  <div><b>10 anos</b><span>de trabalho contínuo sobre o plástico</span></div>
+  <div><b>720</b><span>fotografias de rua, 2021–2026</span></div>
+  <div><b>62.570</b><span>objetos de plástico em 40 anos</span></div>
+  <div><b>3 escalas</b><span>de montagem, de 80 a 500 m²</span></div>
+ </div>
+</div></section>
+
+<section class="band yb" id="conceito"><div class="in stack" style="gap:28px">
+ <div class="cols">
+  <div><span class="tab" style="background:#0d0d0d;color:#ffd60a">Conceito</span><h2>Não existe fora</h2></div>
+  <div class="stack">
+   <p class="q">“Este é um projeto autoral, auto-depreciativo, irônico, sarcástico, obsessivo e despretensioso.”</p>
+   <p>Em 2020, aos 34 anos, Alex Fisberg abriu uma planilha e calculou quanto plástico tinha usado na vida. Com a ajuda de catadores e catadoras, recolheu essas quantidades e as fotografou dentro da própria casa, como se nada tivesse sido descartado. Depois disso não conseguiu mais parar de ver: lixeiras que transbordam, saquinhos de cocô de cachorro largados na calçada, bocas de lobo entupidas, o Rio Pinheiros coberto de resíduo.</p>
+   <p><strong>A obsessão é o método.</strong> O trabalho é feito de repetição e contagem: a mesma lixeira fotografada dezenas de vezes no mesmo enquadramento, a mesma conta refeita anos depois. A exposição coloca o visitante dentro desse pensamento que não cessa e o devolve à rua olhando do mesmo jeito.</p>
+  </div>
+ </div>
+ <div class="three">
+  <div><span class="lot">Movimento 1</span><h3>A casa</h3><p>O acúmulo individual. O plástico de uma vida inteira de volta à banheira, à pia e à geladeira. Fotografias de 2020 e instalações com a conta refeita para 40 anos.</p></div>
+  <div><span class="lot">Movimento 2</span><h3>A rua</h3><p>O descarte coletivo. Quatro tipologias fotografadas a pé em São Paulo, sempre do mesmo ponto de vista: transbordo, ensacado, boca de lobo e acúmulo.</p></div>
+  <div><span class="lot">Movimento 3</span><h3>O rio</h3><p>O destino. As imagens aéreas de <em>Big Bang</em> mostram o Rio Pinheiros como um céu de detritos. É para lá que a boca de lobo leva.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="porque"><div class="in cols">
+ <div><span class="tab">Por que 2027</span><h2>O ano certo</h2></div>
+ <div class="tl" style="border-top:2px solid var(--ink)">
+  <div><span class="yr">mar. 2027</span><p><b>Tratado global dos plásticos.</b> A rodada INC-5.4 da ONU está marcada para o período de 13 a 24 de março de 2027, e a presidência das negociações fala em adotar o tratado nela. O tema estará na imprensa do mundo todo.</p><span></span></div>
+  <div><span class="yr">mai.–set.</span><p><b>Bicentenário da fotografia.</b> O PHotoESPAÑA 2027 comemora 30 anos junto com os 200 anos da primeira fotografia de Niépce, com datas previstas de maio a setembro, em Madri.</p><span></span></div>
+  <div><span class="yr">2026–27</span><p><b>A conta de 40 anos.</b> O artista refaz o cálculo de 2020, agora para quatro décadas de vida. A exposição estreia com números e instalações inéditos.</p><span></span></div>
+  <div><span class="yr">2017–26</span><p><b>A obra está pronta.</b> As três séries existem e somam uma década. O que a exposição produz de novo são as instalações e as impressões.</p><span></span></div>
+ </div>
+</div></section>
+
+<section class="band sf" id="obra"><div class="in">
+ <span class="tab">A obra</span><h2>Três movimentos</h2>
+
+ <div class="chap" id="casa">
+  <header><div><span class="lot">Movimento 1 · 2020 → 2027</span><h3>A casa: o acúmulo individual</h3></div>
+  <p>Quantos shampoos, escovas, detergentes, buchas e garrafas uma pessoa consome na vida? As fotografias mostram essas embalagens nos cômodos onde foram usadas. O humor do autorretrato convida a entrar; o volume é o que fica.</p></header>
+  <div class="stack" style="gap:14px"><p class="lot">A conta de 40 anos · o número de 2027</p>
+  <div class="contagrid">
+   <div class="bignum"><b>62.570</b><span><strong>objetos de plástico</strong> usados e descartados por uma pessoa em 40 anos. São 1.564 por ano, pouco mais de quatro por dia.</span></div>
+   <div class="tablewrap"><table class="conta"><thead><tr><th>Item</th><th>Por ano</th><th>2020 · 34 anos</th><th>2027 · 40 anos</th></tr></thead><tbody id="nums"></tbody><tfoot id="numsf"></tfoot></table></div>
+  </div>
+  <p class="sm" style="max-width:60em"><strong>Como a conta foi feita.</strong> A planilha de 2020 somava 53.195 objetos em 34 anos. Cada linha foi dividida por 34 para chegar ao ritmo anual (por exemplo, 240 garrafas PET por ano, 20 por mês) e multiplicada por 40. São 9.375 objetos a mais em seis anos. Com os cerca de 21.600 sacolas de supermercado e 1.940 sacos de lixo que ficaram fora da planilha, o total passa de 86 mil.</p>
+  <div class="three">
+   <div><b class="lot">Em peso · plástico</b><p>Entre <strong>2,1 e 2,6 toneladas</strong> em 40 anos, pela média brasileira: 1 kg por semana (WWF, 2019) ou 64 kg por ano (Abrelpe, 2022).</p></div>
+   <div><b class="lot">Em peso · todo o lixo</b><p>Cerca de <strong>15 toneladas</strong> em 40 anos, a 384 kg de resíduo urbano por habitante por ano (Abrema, ano-base 2024).</p></div>
+   <div><b class="lot">Limite da estimativa</b><p>O ritmo é constante da infância aos 40 e usa médias atuais. É uma ordem de grandeza, a confirmar com a planilha do artista.</p></div>
+  </div></div>
+  <div class="jgal" id="gcasa"></div>
+ </div>
+
+ <div class="chap" id="rua">
+  <header><div><span class="lot">Movimento 2 · 2021 → 2026</span><h3>A rua: o descarte coletivo</h3></div>
+  <p>São 720 fotografias e 8 vídeos feitos com o celular, na altura de quem caminha. O trabalho é de acúmulo: nenhuma imagem precisa ser boa sozinha. Cada série repete o mesmo assunto até a repetição virar evidência. Abaixo estão todas, em miniatura, e o lugar de cada série na exposição.</p></header>
+  <div class="tablewrap"><table class="tally"><thead><tr><th>Série</th><th>Fotos</th><th>Lugar na exposição</th></tr></thead><tbody>
+   <tr><td><b>I · Transbordo</b>, lixeiras</td><td>191</td><td>Sala 3: grade em três paredes e postes com lixeiras reais</td></tr>
+   <tr><td><b>II · Ensacado</b>, saquinhos de cocô</td><td>153</td><td>Sala 4: parede e mesa com os saquinhos alinhados</td></tr>
+   <tr><td><b>III · Boca de lobo</b>, grelha e pés</td><td>89</td><td>Piso das salas 3 e 4, em placas de 60 cm</td></tr>
+   <tr><td><b>IV · Acúmulo</b>, sacos na calçada</td><td>147</td><td>Sala 4: parede de fundo e montanha de sacos</td></tr>
+   <tr><td><b>V · Cata-bagulho</b>, veículos carregados</td><td>28</td><td>Passagem entre a rua e o rio</td></tr>
+   <tr><td>Gôndolas, canudos e sachês</td><td>26</td><td>Sala 0: o supermercado</td></tr>
+   <tr><td>Triagem na cooperativa</td><td>7</td><td>Saída: núcleo educativo e mesa de triagem</td></tr>
+   <tr><td>Avulsos no chão e contêineres</td><td>29</td><td>Reserva, a decidir com a curadoria</td></tr>
+   <tr><td>Outras, ainda sem série</td><td>50</td><td>Ficam na pasta “06 Outros para revisar”</td></tr>
+  </tbody><tfoot><tr><td>Total</td><td>720</td><td></td></tr></tfoot></table></div>
+
+  <div class="sgrid"><div class="shead"><h4>I · Transbordo — 191 lixeiras</h4><span class="where">Sala 3 · paredes</span></div>
+  <p class="sm" style="max-width:46em">A lixeira verde de poste de São Paulo, sempre cheia além da borda. Quarenta delas já estão no mesmo enquadramento, com recortes que só aproximam ou afastam a foto original.</p>
+  <div class="mos" id="gtrans"></div>
+  <p class="sm mut">A parede completa, com as 191. Nesta grade as fotos foram só centralizadas, sem ajuste fino.</p>
+  <div class="wall" id="wlix" style="--ar:3/4;--tw:64px"></div></div>
+
+  <div class="sgrid"><div class="shead"><h4>III · Boca de lobo — 89 fotografias, todas na mesma direção</h4><span class="where">Salas 3 e 4 · piso</span></div>
+  <div class="gifcol">
+   <figure><img loading="lazy" decoding="async" width="320" height="320" src="img/boca-serie.gif" alt="As 87 fotografias de boca de lobo passando uma a uma, sempre com os pés embaixo e a grelha em cima"><figcaption>87 fotografias em 14,5 segundos. A grelha fica parada; muda o lixo, o calçado e a data.</figcaption></figure>
+   <div class="stack" style="gap:10px">
+    <p>Vista de cima, com os pés do fotógrafo no quadro. Cada foto foi girada e recortada para que os pés fiquem sempre embaixo e a grelha em cima, na mesma posição e quase no mesmo tamanho. Parece uma repetição, e cada grelha guarda um lixo diferente.</p>
+    <p class="sm">A boca de lobo é a passagem entre a rua e o rio. Na exposição, a série sai da parede e vira o chão. No filme ao lado entram as 87 imagens com os pés no quadro, em ordem cronológica, de setembro de 2025 a dezembro de 2026.</p>
+   </div>
+  </div>
+  <div class="wall" id="gboca" style="--tw:104px"></div>
+  <p class="sm mut">Nove fotos ficam fora do piso: sete mostram a sarjeta sem grelha e duas não têm os pés. Estão alinhadas na mesma direção.</p>
+  <div class="wall" id="gbocax" style="--tw:104px"></div></div>
+
+  <div class="sgrid"><div class="shead"><h4>II · Ensacado — 153 saquinhos</h4><span class="where">Sala 4 · parede e mesa</span></div>
+  <p class="sm" style="max-width:46em">O saquinho de cocô de cachorro fechado e deixado na calçada, na grade ou no canteiro. O gesto pela metade, conservado em plástico colorido.</p>
+  <div class="wall" id="gens"></div></div>
+
+  <div class="sgrid"><div class="shead"><h4>IV · Acúmulo — 147 pilhas</h4><span class="where">Sala 4 · parede de fundo</span></div>
+  <p class="sm" style="max-width:46em">Sacos empilhados nas esquinas, de dia e de noite. O volume que uma única rua produz em poucas horas.</p>
+  <div class="wall" id="gacu"></div></div>
+
+  <div class="sgrid"><div class="shead"><h4>V · Cata-bagulho — 28 veículos</h4><span class="where">Passagem · da rua ao rio</span></div>
+  <p class="sm" style="max-width:46em">Kombis e picapes carregadas além do teto com papelão, sacos e sucata, quase sempre de lado. É a série de quem leva embora o que a cidade descarta, e a que mais se aproxima de uma tipologia.</p>
+  <div class="wall" id="gcat" style="--ar:3/2;--tw:150px"></div></div>
+
+  <div class="series">
+   <article><h4>O destino — triagem na cooperativa</h4><p class="sm">Esteira, fardos e bags de material separado. Sete imagens que mostram para onde vai a parte que é recolhida.</p><div class="wall" id="gtri" style="--ar:3/2;--tw:120px"></div></article>
+   <article><h4>Reserva — avulsos e contêineres</h4><p class="sm">Um sachê, um canudo ou uma bituca sozinhos no chão, e caçambas e contêineres cheios. Dois conjuntos pequenos que podem virar séries.</p><div class="wall" id="gavu" style="--tw:64px"></div></article>
+  </div>
+ </div>
+
+ <div class="chap" id="rio">
+  <header><div><span class="lot">Movimento 3 · 2017 → 2019</span><h3>O rio: Big Bang</h3></div>
+  <p>Imagens aéreas do Rio Pinheiros, em São Paulo. De longe, parecem nebulosas e arquipélagos. De perto, são garrafas, espuma e esgoto. A série já foi mostrada em Brasília e em São Paulo e fecha o percurso: o que saiu de casa e passou pela rua chega aqui.</p></header>
+  <figure><button class="ph" data-lb><img loading="lazy" src="img/rio/big-bang-1.jpg" alt="Vista aérea do Rio Pinheiros com manchas verdes e detritos, como uma nebulosa" style="aspect-ratio:21/9"></button><figcaption>Big Bang: Reflexos Universais · Rio Pinheiros, São Paulo</figcaption></figure>
+  <div class="g3" id="grio"></div>
+  <p class="sm mut">Reproduções do portfólio do artista, em baixa resolução. Para impressão serão usados os arquivos originais.</p>
+ </div>
+</div></section>
+
+<section class="band" id="trajetoria"><div class="in cols">
+ <div class="stack"><div><span class="tab">O artista</span><h2>Alex Fisberg</h2></div>
+  <p>Jornalista e fotodocumentarista de São Paulo. Há quase duas décadas documenta causas sociais e ambientais na Índia, no Oriente Médio, no leste da África e na Amazônia, em projetos autorais e com organizações como Imazon, Imaflora, ACNUR, Sea Shepherd Brasil e TETO. Usa drones desde 2016.</p>
+  <p>Seus projetos autorais têm um traço comum: transformam a fotografia em ação pública, com exposições em espaços de passagem, envio de postais a tomadores de decisão e parceria com quem vive o problema.</p>
+  <p class="sm mut">Fonte: portfólio do artista. Datas e locais a confirmar com ele antes do envio a instituições.</p>
+ </div>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band kb" id="referencias"><div class="in stack" style="gap:28px">
+ <div class="cols"><div><span class="tab">Referências</span><h2>Em que conversa o trabalho entra</h2></div>
+  <div class="stack"><p class="lede">Há uma linhagem clara de artistas que tornaram o resíduo visível pela contagem, pela acumulação e pela repetição. Tempos Descartáveis pertence a ela e traz o que nenhum desses trabalhos tem junto.</p>
+  <p><strong>O que é só deste projeto:</strong> o artista é o próprio objeto da conta, e ri de si mesmo; os catadores são coautores do material; o percurso liga a casa, a rua e o rio numa mesma cidade; e a conta pode ser refeita em cada lugar onde a exposição chegar.</p>
+  <p class="sm" style="opacity:.8">Em cada cartão, à esquerda, um esquema do procedimento da obra de referência e o link para vê-la na fonte; à direita, a imagem de Tempos Descartáveis que conversa com ela. As imagens das obras citadas pertencem aos seus autores e não foram reproduzidas aqui.</p></div></div>
+ <div class="refs" id="refs"></div>
+</div></section>
+
+<section class="band" id="expografia"><div class="in stack" style="gap:36px">
+ <div class="cols"><div><span class="tab">Expografia</span><h2>Seis salas, um percurso</h2></div>
+  <div class="stack"><p class="lede">O visitante entra por um corredor de supermercado, atravessa a casa, sai para a rua e termina no rio. Cada sala tem fotografias na parede e uma instalação no piso que repete a cena com resíduo real.</p>
+  <p><strong>A casa é desenhada no piso, como em <em>Dogville</em>.</strong> Nas salas 1 e 2 não há paredes internas: linhas brancas sobre o chão escuro delimitam os cômodos, com o nome de cada um escrito no piso, e as instalações transbordam por cima das linhas.</p>
+  <p>Versão integral: cerca de 500 m². As vistas abaixo são simulações em 3D com luz de galeria. Paredes e piso levam as fotografias reais da pasta; os objetos são modelos em escala. São estudos de montagem, sem base num espaço específico.</p>
+  <div><a class="btn y" href="#visita">Percorrer a visita virtual</a></div></div></div>
+ <div class="plan"><svg viewBox="0 0 1200 372" role="img" aria-label="Planta esquemática do percurso em seis salas" id="plan"></svg></div>
+ <div class="rend" id="rend"></div>
+ <div class="cols"><div class="stack"><span class="lot">Sala 0 · antes da casa</span><h3>O supermercado</h3>
+  <p>A exposição começa onde o plástico começa: na compra. Um corredor estreito, de cerca de 3 × 10 m, com gôndolas dos dois lados até o teto e centenas de produtos iguais, alinhados de frente. O excesso de oferta é a primeira imagem, e o paredão dá a medida do que vem depois.</p>
+  <p>As prateleiras recebem embalagens reais repetidas, coletadas com as cooperativas ou cedidas por um parceiro do varejo. Ao fundo do corredor, a porta dá para a casa.</p>
+  <p class="sm mut">Fotos de referência feitas pelo artista em supermercados e, abaixo delas, canudos e um sachê com o selo “reciclável”. A decisão entre embalagens vazias e produtos cedidos fica para a curadoria.</p></div>
+  <div class="stack" style="gap:6px"><div class="g3" id="gmerc"></div><div class="wall" id="gcan" style="--tw:84px"></div></div></div>
+ <div class="cols"><div class="stack"><span class="lot">Salas 3 e 4 · a rua</span><h3>O piso de bocas de lobo</h3>
+  <p>O chão das salas da rua é revestido com as fotografias da série III, em placas quadradas de cerca de 60 cm, com proteção para tráfego. Todas as placas seguem o mesmo enquadramento: os pés embaixo, a grelha em cima, na mesma posição e no mesmo tamanho. De longe o piso parece um padrão repetido; de perto, cada boca de lobo guarda um lixo diferente. As paredes ficam com as outras séries e o olhar vai para baixo.</p>
+  <p class="sm mut">A série tem 89 fotografias e 80 delas têm grelha e pés. Os cerca de 200 m² das duas salas pedem umas 555 placas, então hoje cada fotografia apareceria sete vezes. A série segue crescendo. Nas salas da casa fica o piso escuro com os cômodos riscados.</p></div>
+  <figure><button class="ph" data-lb><img loading="lazy" src="img/piso.jpg" alt="Estudo do piso revestido com as fotografias de bocas de lobo, em placas quadradas"></button><figcaption>Estudo de paginação do piso · 80 placas, pés embaixo e grelha em cima</figcaption></figure></div>
+ <div class="stack"><h3>Instalações</h3><p style="max-width:44em">Doze peças, todas com resíduo coletado junto a cooperativas e móveis de segunda mão. Em cada ficha, a imagem grande é a simulação da instalação e a pequena é a fotografia do artista de onde ela sai. As quantidades seguem a conta de 40 anos.</p>
+ <div class="fichas" id="fichas"></div></div>
+</div></section>
+
+<section class="band sf" id="formatos"><div class="in stack" style="gap:24px">
+ <div class="cols"><div><span class="tab">Formatos</span><h2>Três escalas para viajar</h2></div>
+ <div class="stack"><p class="lede">A exposição viaja leve. O que cruza o oceano são arquivos. Impressões e instalações são produzidas em cada cidade.</p>
+ <p><strong>A conta local.</strong> Em cada país, a conta é refeita com hábitos e dados de lá, e as instalações são montadas com resíduo recolhido por parceiros locais de reciclagem. A banheira de Madri terá as marcas de Madri. Isso reduz transporte e seguro e dá a cada instituição uma obra feita com a sua cidade.</p></div></div>
+ <div class="scroll"><table>
+  <thead><tr><th>Formato</th><th>Área</th><th>Conteúdo</th><th>Para onde</th></tr></thead>
+  <tbody>
+  <tr><td><b>Integral</b></td><td style="white-space:nowrap">~500 m²</td><td>6 salas, cerca de 120 impressões, 10 instalações, educativo completo</td><td>Centros culturais e museus</td></tr>
+  <tr><td><b>Média</b></td><td style="white-space:nowrap">~200 m²</td><td>3 salas (casa, rua, rio), cerca de 60 impressões, 4 instalações</td><td>Galerias institucionais, festivais</td></tr>
+  <tr><td><b>Compacta</b></td><td style="white-space:nowrap">~80 m² ou externa</td><td>Grade das 40 lixeiras, 20 impressões, 1 instalação (banheira ou poste)</td><td>Festival Off, estações de metrô, escolas, espaço público</td></tr>
+  </tbody></table></div>
+ <p class="sm mut">Áreas e quantidades são proposta inicial, a ajustar com a curadoria e com cada espaço.</p>
+</div></section>
+
+<section class="band" id="itinerancia"><div class="in stack" style="gap:28px">
+ <div class="cols"><div><span class="tab">Itinerância</span><h2>Brasil e Europa</h2></div>
+ <p class="lede">Espaços e chamadas que combinam com o projeto. Nenhum foi contatado ainda. A lista serve para a curadoria priorizar.</p></div>
+ <div class="venues">
+  <div><h3 style="margin-bottom:12px">Brasil</h3><ul id="vbr"></ul></div>
+  <div><h3 style="margin-bottom:12px">Europa</h3><ul id="veu"></ul></div>
+ </div>
+ <div class="stack"><h3>Calendário proposto</h3>
+ <div class="cal">
+  <div><span class="lot">jan.–mar. 2027</span><p class="sm">Conta de 40 anos. Coletas com cooperativas. Novo ensaio fotográfico. Envio a espaços e editais.</p></div>
+  <div><span class="lot">março 2027</span><p class="sm">Semana do tratado: divulgação da nova conta e da visita virtual para imprensa e parceiros.</p></div>
+  <div><span class="lot">abr.–jul. 2027</span><p class="sm">Projeto expográfico no espaço definido, impressão e montagem das instalações.</p></div>
+  <div><span class="lot">2º sem. 2027 → 2028</span><p class="sm">Estreia no Brasil. Formato compacto na Europa em 2027, com a versão integral em 2028.</p></div>
+ </div></div>
+</div></section>
+
+<section class="band sf" id="programa"><div class="in cols">
+ <div><span class="tab">Programa público</span><h2>Aprender a ver</h2></div>
+ <div class="stack">
+  <p>A exposição tem um núcleo educativo dentro do percurso, com oficinas para crianças e adolescentes e visitas de escolas públicas.</p>
+  <table><tbody>
+  <tr><td><b>Quatro perguntas</b></td><td>“Não é descartável?”, “Não é reciclável?”, “Não é barato?” e “Não existe jogar fora?” organizam as legendas e o material para professores.</td></tr>
+  <tr><td><b>A minha conta</b></td><td>Cada visitante calcula o próprio consumo de plástico em uma estação com a planilha do artista.</td></tr>
+  <tr><td><b>Triagem</b></td><td>Mesa de separação de resíduos limpos, conduzida com catadores e catadoras das cooperativas parceiras.</td></tr>
+  <tr><td><b>Acessibilidade</b></td><td>Instalações táteis, audiodescrição, vídeos em Libras, legendas em braille e QR code em cada obra.</td></tr>
+  <tr><td><b>Publicação</b></td><td>Catálogo com as três séries, a conta e os textos do artista.</td></tr>
+  </tbody></table>
+ </div>
+</div></section>
+
+<section class="band yb" id="proximos"><div class="in stack" style="gap:20px">
+ <div><span class="tab" style="background:#0d0d0d;color:#ffd60a">Próximos passos</span><h2>O que precisamos da curadoria</h2></div>
+ <ol class="ask" style="padding-left:20px;font-size:17px">
+  <li>Texto curatorial e recorte final das três séries, a partir das 720 imagens de rua.</li>
+  <li>Decisão sobre o terceiro movimento: incluir <em>Big Bang</em> como sala do rio.</li>
+  <li>Escolha de dois espaços prioritários no Brasil e dois na Europa.</li>
+  <li>Indicação de um parceiro institucional na Espanha para a versão compacta de 2027.</li>
+  <li>Definição do formato de estreia: integral ou média.</li>
+  <li>Revisão das fichas das instalações antes da conta de 40 anos.</li>
+ </ol>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#visita">Abrir a visita virtual</a></div>
+</div></section>
+
+<section class="band" id="fontes"><div class="in stack"><h3>Fontes consultadas em dezembro de 2026</h3><ol class="src" id="src"></ol></div></section>
+
+<footer><span><b>Tempos Descartáveis</b> · proposta preliminar para curadoria</span><span>Alex Fisberg · alexfisberg.com · @alexfisberg</span></footer>
+
+<div id="visita" hidden role="dialog" aria-modal="true" aria-label="Visita virtual">
+ <div class="bar"><b>Tempos Descartáveis · visita virtual</b><button type="button" id="vclose">Fechar</button></div>
+ <div class="mid"><div class="view"><div class="stage" id="vstage"><div class="box"></div></div></div><aside id="vinfo" aria-live="polite"></aside></div>
+ <div class="ctl"><button type="button" id="vprev" aria-label="Parede anterior">←</button><div class="rooms" id="vrooms"></div><button type="button" class="go" id="vnext">Seguir →</button></div>
+</div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" id="lbx">Fechar</button><div><div id="lbt" role="img" hidden></div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), P=s=>'img/'+s+'.jpg';
+const dt=f=>{const m=f.match(/(\d{4})(\d\d)(\d\d)_(\d\d)(\d\d)/);return m?`${m[3]}.${m[2]}.${m[1]} · ${m[4]}:${m[5]}`:''};
+const ph=(src,alt,cap,st)=>`<figure${st?` style="${st}"`:''}><button class="ph" data-lb><img loading="lazy" src="${P(src)}" alt="${alt}"></button>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+
+// ---------- dados ----------
+const NUMS=[[24480,'Plastiquinhos e embalagens',720],[8160,'Garrafas PET',240],[6528,'Bandejas de isopor',192],[6528,'Copos plásticos',192],[3264,'Canudos',96],[2040,'Pratos de plástico',60],[820,'Embalagens de shampoo',24],[410,'Tubos de pasta de dente',12],[410,'Buchas',12],[410,'Embalagens de detergente',12],[145,'Escovas de dente',4.25]];
+const FX={"lix":["20230813_094801","20230813_095107","20230814_124958","20230814_125147","20230814_125150","20230818_165608","20231020_101229","20231113_114041","20231116_071905","20231127_132956","20231211_141518","20231212_085607","20231213_175208","20231230_204903","20240103_202830","20240103_203245","20240126_120426","20240126_120431","20240126_120946","20240209_191117","20240212_124537","20240222_100819","20240222_100825","20240222_200158","20240302_133905","20240303_140538","20240303_140546","20240303_142145","20240303_163110","20240303_185527","20240303_185531","20240303_193859","20240304_124744","20240304_181317","20240304_181324","20240306_110730","20240311_180215","20240311_180220","20240311_180253","20240312_064723","20240312_065131","20240313_152906","20240314_073243","20240324_170446","20240324_174428","20240324_180435","20240325_165241","20240325_165246","20240330_142833","20240330_142926","20240330_143405","20240330_143415","20240331_193833","20240331_193907","20240401_095821","20240401_105557","20240401_130016","20240401_171702","20240401_171703","20240401_171705","20240401_171711","20240401_174834","20240411_094611","20240414_094004","20240414_094927","20240414_122504","20240414_122622","20240414_122646","20250525_155907","20250603_172429","20250629_134256","20250630_123212","20250630_123512","20250630_130322","20250701_065615","20250713_162138","20250714_130954","20250715_065941","20250720_110032","20250721_192312","20250728_152948","20250805_071615","20250806_113212","20250806_122854","20250811_085220","20250811_165743","20250818_124150","20250818_124251","20250818_124308","20250819_070027","20250820_123939","20250820_124005","20250820_124041","20250820_124445","20250825_085117","20250825_085226","20250825_085233","20250826_065749","20250826_065816","20250826_065826","20250826_065842","20250826_071027","20250826_071032","20250826_071144","20250828_185350","20250901_125903","20250901_125915","20250901_125955","20250901_130003","20250903_073415","20250903_085707","20250905_071030","20250905_084446","20250905_084452","20250905_084453","20250905_121908","20250907_130848","20250908_143711","20250908_153754","20250909_070900","20250910_193243","20250911_124029","20250920_114354","20250920_114356","20250921_162928","20250921_162932","20250921_163921","20250921_163925","20250921_165006","20250922_074854","20250922_075537","20250922_075850","20250922_125059","20250924_212627","20250928_120432","20250928_120433","20250928_144424","20250928_161348","20250928_161441","20250929_070005","20250929_070019","20250929_123408","20250929_125506","20250929_125514","20251007_171948","20251013_085038","20251104_064222","20251104_162052","20251127_153627","20251206_100408","20251229_114128","20260103_123409","20260105_075059","20260109_155639","20260213_091357","20260213_091855","20260217_075418","20260219_175712","20260222_173118","20260319_153646","20260322_125738","20260322_125747","20260406_091512","20260409_072543","20260413_090257","20260417_145951","20260430_115630","20260502_175834","20260503_152757","20260503_152837","20260503_153201","20260503_153341","20260624_103436","20260706_133233","20260710_080911","20260802_204137","20260804_071403","20260807_105337","20260817_090316","20260817_165812","20260817_170100","20260822_215753","20260823_142237","20260831_170420","20260903_211538","20260909_185213","20260916_162648","20261123_080209","20261129_085604","20261129_085949","20261210_083727"],"ens":["20230813_094728","20230822_075721","20230910_130809","20230910_130815","20230913_064421","20230913_064440","20230916_132845","20230916_132853","20230916_132859","20231001_130853","20231001_131146","20231003_075753","20231003_075753_1","20231003_075805","20231024_130653","20231024_130657","20231111_082601","20231114_074407","20231203_103928","20231206_154633","20231211_081944","20231221_122256","20231223_081824","20231223_081832","20231223_105323","20231227_124536","20231227_124543","20231227_124552","20240106_101233","20240106_101455","20240106_101507","20240117_182622","20240124_123613","20240222_143643","20240224_135018","20240224_135024","20240226_102404","20240303_194042","20240317_144703","20240324_162738","20240329_103038","20240405_070257","20240407_105307","20240408_171716","20240408_171723","20250603_170652","20250605_123437","20250605_123450","20250621_094616","20250621_115537","20250627_145852","20250708_064724","20250708_064735","20250709_140445","20250709_140449","20250713_174101","20250713_174106","20250715_065642","20250719_101242","20250719_101249","20250719_101301","20250719_101307","20250720_091946","20250723_090536","20250727_094323","20250728_084226","20250730_115002","20250803_075248","20250803_075257","20250803_075559","20250803_094616","20250813_082405","20250813_082429","20250814_132916","20250814_160107","20250815_083539","20250815_083627","20250821_163110","20250823_141831","20250823_141833","20250826_064958","20250826_094325","20250827_091815","20250827_174819","20250903_075130","20250904_140105","20250904_152159","20250905_064936","20250905_070654","20250905_071358","20250909_070610","20250911_154311","20250913_113142","20250913_113154","20250913_205432","20250922_163306","20250928_131405","20250928_131440","20250928_131445","20250930_065359","20251004_122034","20251006_085857","20251009_070504","20251009_070531","20251010_090751","20251010_090812","20251014_151404","20251104_064415","20251105_070726","20251106_062428","20251109_141331","20251109_155617","20251109_155919","20251119_065913","20251119_065922","20251204_064935","20251229_130858","20251230_131051","20260110_113700","20260110_131833","20260110_131839","20260110_131845","20260110_131846","20260110_131852","20260110_131900","20260112_185725","20260116_174515","20260202_063925","20260202_063931","20260207_090805","20260211_193058","20260212_103222","20260321_144229","20260330_074221","20260418_082534","20260505_141734","20260513_092235","20260513_092241","20260513_092329","20260513_092335","20260513_125945","20260517_091609","20260517_091614","20260519_070251","20260519_070303","20260519_070310","20260601_142303","20260620_074309","20260621_174901","20260701_171956","20260708_123024","20260714_095236","20261022_072053"],"acu":["20220514_192940","20220514_192950","20230131_195522","20230325_223803","20230327_195949","20230523_210435","20230819_080344","20231204_214539","20231207_173529","20231218_194826","20231220_221651","20231220_221709","20231221_200809","20240101_155809","20240225_202942","20240408_100443","20240413_192013","20250525_160506","20250701_091000","20250713_173834","20250721_145324","20250723_222045","20250727_102305","20250810_124702","20250810_124708","20250811_131438","20250823_195902","20250825_085339","20250825_085352","20250828_185927","20250901_132609","20250901_132715","20250901_132803","20250903_190211","20250911_090016","20250921_130032","20250922_074556","20250922_075019","20250922_075107","20250922_075119","20250922_075127","20250922_075157","20250922_075508","20250922_075644","20250922_075713","20250922_075729","20250922_075822","20250922_075828","20250922_163602","20250922_163602_1","20250926_075729","20250926_075740","20250926_141925","20250926_141929","20250926_221213","20250926_221311","20250927_081410","20250928_120446","20250928_161328","20250928_161332","20250929_123248","20250929_123508","20250929_123606","20250929_193800","20250930_065316","20251001_182057","20251002_093417","20251004_084824","20251004_084948","20251006_090303","20251006_090320","20251006_090431","20251006_090505","20251006_090904","20251006_115034","20251007_095603","20251008_210151","20251009_070743","20251009_171502","20251013_070711","20251015_070904","20251015_070912","20251104_064856","20251104_064900","20251114_195838","20251127_085948","20251229_084100","20251229_184405","20251229_184411","20260108_071750","20260111_090202","20260117_152812","20260224_191529","20260224_191532","20260330_090824","20260406_182952","20260411_074521","20260412_134746","20260413_090320","20260414_174422","20260414_174425","20260502_173841","20260502_180410","20260504_070051","20260512_170338","20260519_092800","20260521_083625","20260521_083650","20260521_083724","20260521_083753","20260521_083810","20260611_092310","20260611_092354","20260622_142707","20260622_142709","20260711_142121","20260714_074348","20260722_133102","20260726_182613","20260728_070825","20260731_123923","20260803_071541","20260804_071418","20260810_122645","20260811_110621","20260817_090526","20260817_090659","20260903_181550","20260905_225006","20260911_071057","20260913_102138","20260914_071129","20260914_071137","20260914_093025","20260917_061352","20260918_070627","20260918_070641","20260918_070740","20260922_075322","20260923_070505","20261019_073308","20261024_163614","20261103_070616","20261106_065701","20261112_070850","20261127_181635","20261130_115357"],"cat":["20240404_085341","20250707_165752","20250715_175638","20250717_175857","20250727_074946","20250727_124342","20250727_133735","20250814_091012","20250902_090121","20250904_085251","20250908_090017","20250908_132026","20250910_172659","20250915_170541","20250926_081308","20250929_125704","20250929_125710","20251006_085826","20251008_120718","20251009_171224","20251104_164009","20260210_161744","20260212_070838","20260503_075926","20260521_071038","20260805_120347","20260805_120350","20261205_092851"],"tri":["20250729_144902","20250729_144928","20250729_150300","20250729_150352","20250729_150402","20250729_150404","20250729_151640"],"avu":["20240225_104705","20240405_063854","20250601_084324","20250601_110334","20250601_110340","20250603_163848","20250708_142925","20250708_142931","20250922_075739","20250922_080106","20251013_070947","20260110_104913","20260202_074430","20260521_065541","20260621_131052","20260914_071016"],"cont":["20231221_114647","20240324_170642","20250929_181945","20250930_144851","20251012_085148","20260114_090202","20260821_180039","20260822_221752","20260903_194140","20260905_111023","20260905_111622","20260905_125719","20260908_072100"],"gon":["20210804_191238","20210804_191257","20240306_111022","20240324_124809","20240324_124817","20240324_124829","20240324_175809","20240324_175821","20240327_174706","20250726_103342","20250726_103827"],"can":["20250527_130845","20250527_130854","20250527_131309","20250613_130408","20250708_125208","20250708_125243","20250913_202752"],"boca":["20250922_075005","20250922_080118","20251006_065528","20251109_141315","20251112_141638","20251222_113832","20251228_092638","20251229_193737","20251230_114501","20260110_083342","20260114_071352","20260114_121503","20260116_134633","20260117_185429","20260201_125823","20260202_064111","20260203_150759","20260204_122221","20260211_093025","20260211_093032","20260213_091743","20260215_090333","20260216_072904","20260217_075341","20260218_122444","20260223_102757","20260311_090624","20260319_154456","20260330_172339","20260331_162638","20260404_175453","20260409_072033","20260411_123247","20260416_143052","20260419_094735","20260422_064612","20260424_064647","20260429_134802","20260510_124911","20260510_192222","20260511_122041","20260516_070041","20260521_063605","20260530_072912","20260531_081103","20260601_150756","20260608_152921","20260613_081340","20260615_120629","20260620_074217","20260620_094557","20260623_155057","20260701_070334","20260706_133648","20260710_080835","20260712_221054","20260713_090640","20260719_100406","20260720_142053","20260802_082713","20260803_100954","20260808_075906","20260808_203608","20260809_090236","20260810_105033","20260810_164820","20260818_113117","20260920_081413","20260922_124037","20260923_125209","20261016_074904","20261018_121150","20261024_082130","20261120_074740","20261125_174533","20261129_071512","20261130_074640","20261202_081158","20261204_154049","20261208_183808"],"bocax":["20240329_095242","20250601_221523","20250922_074615","20250922_075755","20250922_163738","20260210_090631","20260212_091837","20260212_091848","20260424_083947"]};
+const fmt=n=>n.toLocaleString('pt-BR'), p40=n=>fmt(Math.round(n*40/34/5)*5);
+const CASA=[['banheira-frascos',1.574,'Banheira com embalagens de shampoo e condicionador','Banheiro · shampoos'],['banheira-pes',1.5,'Pernas do artista na banheira entre frascos','Banheiro · autorretrato'],['escovas-espelho',.666,'Pilha de escovas e pastas sobre a pia, artista no espelho','Banheiro · escovas e pastas'],['escovas-chao',1.5,'Escovas e pastas transbordando da pia para o chão','Banheiro · escovas e pastas'],['escovas-autorretrato',.666,'Autorretrato no espelho atrás da pilha de escovas','Banheiro · autorretrato'],['escovas-close',.666,'Escovas usadas num copo','Banheiro · detalhe'],['escovas-infantis',.666,'Duas escovas infantis diante da pilha','Banheiro · detalhe'],['pastas-close',1.5,'Tubos de pasta de dente amassados','Banheiro · detalhe'],['buchas-bancada',1.5,'Bancada da cozinha coberta de buchas','Cozinha · buchas'],['bucha-mao',1.5,'Mão segurando uma bucha gasta','Cozinha · buchas'],['detergentes-janela',1.5,'Pia soterrada por embalagens de detergente','Cozinha · detergentes'],['detergentes-torneira',1.5,'Torneira no meio das embalagens de detergente','Cozinha · detergentes'],['pet-deitado',1.335,'Artista deitado sobre garrafas PET','Garrafas PET · autorretrato'],['pet-cooperativa',1.335,'Chão coberto de garrafas PET','Garrafas PET'],['pet-close',1.5,'Garrafas PET amassadas, de perto','Garrafas PET']];
+const TRANS='20230813_095107 20230814_124958 20231211_141518 20231213_175208 20240212_124537 20240222_100819 20240222_200158 20240303_140538 20240303_142145 20240303_193859 20240304_124744 20240304_181317 20240311_180220 20240330_142926 20240330_143405 20250825_085233 20250826_065749 20250826_065816 20250826_065826 20250826_065842 20250826_071027 20250901_125915 20250903_073415 20250905_084446 20250910_193243 20250921_162932 20250921_163925 20250922_075828 20250928_120432 20250928_161348 20250929_123606 20250929_125506 20251007_171948 20251104_064222 20251104_162052 20260319_153646 20260322_125738 20260406_091512 20260430_115630 20260503_152837'.split(' ');
+const ENS=['20260517_091609','20260806_124537','20261002_071942','20261002_071952'], BOCA=['20260516_070041','boca/b1','boca/b6','20261004_095908','boca/b5','boca/b7','boca/b8','boca/b4','boca/b2','boca/b3','20261003_100435','boca/b6'].slice(0,12), ACU=['20260521_083753','20260928_112428','20260928_171227'];
+const RIO=[2,3,4,5,6,7].map(i=>'rio/big-bang-'+i);
+const LAND=new Set(['20261003_100435','casa2/banheira-frascos','casa2/banheira-pes','casa2/escovas-chao','casa2/buchas-bancada','casa2/bucha-mao','casa2/detergentes-janela','casa2/detergentes-torneira','casa2/pet-deitado','casa2/pet-cooperativa','casa2/pet-close','casa2/pastas-close',...RIO]);
+
+$('#nums').innerHTML=NUMS.map(([n,t,r])=>`<tr><td>${t}</td><td>${fmt(r)}</td><td>${fmt(n)}</td><td>${fmt(r*40)}</td></tr>`).join('');
+$('#numsf').innerHTML=`<tr><td>Total</td><td>${fmt(Math.round(NUMS.reduce((a,x)=>a+x[2],0)))}</td><td>${fmt(NUMS.reduce((a,x)=>a+x[0],0))}</td><td>${fmt(NUMS.reduce((a,x)=>a+x[2]*40,0))}</td></tr>`;
+$('#gcasa').innerHTML=CASA.map(([f,r,a,c])=>ph('casa2/'+f,a,c,`--r:${r}`)).join('');
+document.querySelectorAll('#gcasa img').forEach((im,i)=>im.style.aspectRatio=CASA[i][1]);
+$('#gtrans').innerHTML=TRANS.map(f=>ph('padrao/'+f,'Lixeira transbordando, '+dt(f))).join('');
+const SHT={lix:16,boca:10,bocax:9,ens:14,acu:14,cat:7,tri:7,avu:15,can:7};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.setProperty('--sheet',`url(img/w/${e.target.dataset.sheet}.jpg)`);io.unobserve(e.target)}}),{rootMargin:'900px'});
+const wall=(el,ser,ids,alt)=>{const C=SHT[ser],R=Math.ceil(ids.length/C),e=$(el);e.dataset.sheet=ser;e.style.setProperty('--c',C);e.style.setProperty('--r',R);
+ e.innerHTML=ids.map((f,i)=>`<button type="button" class="ph tile" data-lb data-z="${ser}" data-i="${i}" data-n="${ids.length}" aria-label="${alt}${dt(f)?', '+dt(f):''}" style="background-position:${C>1?((i%C)/(C-1)*100).toFixed(3):0}% ${R>1?(Math.floor(i/C)/(R-1)*100).toFixed(3):0}%"></button>`).join('');io.observe(e)};
+setTimeout(()=>document.querySelectorAll('.wall[data-sheet]').forEach(e=>e.style.setProperty('--sheet',`url(img/w/${e.dataset.sheet}.jpg)`)),3500);
+wall('#wlix','lix',FX.lix,'Lixeira transbordando');
+wall('#gboca','boca',FX.boca,'Boca de lobo com resíduos, pés do fotógrafo embaixo');
+wall('#gbocax','bocax',FX.bocax,'Sarjeta com resíduos, alinhada na mesma direção');
+wall('#gens','ens',FX.ens,'Saquinho plástico deixado na calçada');
+wall('#gacu','acu',FX.acu,'Sacos de lixo acumulados na calçada');
+wall('#gcat','cat',FX.cat,'Veículo carregado de material recolhido');
+wall('#gtri','tri',FX.tri,'Triagem de recicláveis na cooperativa');
+wall('#gavu','avu',[...FX.avu,...FX.cont],'Embalagem avulsa ou contêiner');
+$('#gmerc').innerHTML=FX.gon.slice(0,9).map(f=>ph('s/gon/'+f,'Gôndola de supermercado com produtos alinhados, '+dt(f))).join('');
+wall('#gcan','can',FX.can,'Canudo ou sachê de plástico');
+$('#grio').innerHTML=RIO.map(f=>ph(f,'Vista aérea de detritos no Rio Pinheiros')).join('');
+
+const TL=[['2010','Vida nos Campos da Morte','Livro-reportagem sobre os campos de concentração e extermínio na Polônia.','obra/campos'],
+['2011–13','Mochila Social','Expedição, documentação e livro sobre desenvolvimento social e pobreza no leste da África. Antes, pesquisa sobre trabalho escravo na Índia.',''],
+['2016','Nossas Barragens de Lama','Fotografias e textos ficcionais sobre o rompimento da barragem em Mariana (MG). Exposição no Conjunto Nacional, São Paulo.','obra/barragens'],
+['2016','Amazônia: ontem, hoje e por pouco tempo mais','Imagens aéreas do desmatamento no Pará, impressas em postais enviados a tomadores de decisão.','obra/amazonia'],
+['2017–19','Big Bang: Reflexos Universais','Poluição do Rio Pinheiros vista do alto. Exposição no Congresso, em Brasília, e no Espaço 3por4, em São Paulo.','rio/big-bang-3'],
+['2020','Tempos Descartáveis','34 anos de plástico “descartável” acumulados em casa. Lançamento virtual na pandemia e exposição na Câmara dos Deputados, em Brasília, com a ACT.','casa2/banheira-pes','hi'],
+['2021','Inundação','Vídeo na exposição “Por um sopro de fúria e esperança”, no MuBE, São Paulo.',''],
+['2023–26','A rua','Mais de 700 fotografias de descarte nas calçadas de São Paulo. Em 2025, o ensaio “Tempos Descartáveis: Big Bang” sai na FotoDoc.','padrao/20240222_100819'],
+['2027','Tempos Descartáveis · exposição','As três séries reunidas pela primeira vez, com a conta de 40 anos.','','hi']];
+$('#tl').innerHTML=TL.map(([y,t,d,im,c])=>`<div class="${c||''}"><span class="yr">${y}</span><p><b>${t}.</b> <span class="${c?'':'mut'}">${d}</span></p>${im?`<img loading="lazy" src="${P(im)}" alt="">`:'<span></span>'}</div>`).join('');
+
+const sv=b=>`<svg viewBox="0 0 120 80" role="img" aria-label="Esquema do procedimento da obra de referência" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+let q=41;const rq=()=>(q=q*16807%2147483647)/2147483647, seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const DG={
+ grade:sv(seq(9,i=>{const x=7+(i%3)*37,y=4+Math.floor(i/3)*25,h=7+(i*5)%9,w=8+(i*3)%7;return `<rect x="${x}" y="${y}" width="32" height="22"/><path d="M${x+16-w/2} ${y+19}v-${h}h${w}v${h}M${x+8} ${y+19}h16"/>`})),
+ caixa:sv(`<rect x="24" y="4" width="72" height="72"/>`+seq(100,i=>`<circle cx="${29.5+(i%10)*6.8}" cy="${71-Math.floor(i/10)*6.8}" r="2.9"/>`)),
+ pontos:sv(seq(330,i=>{const x=4+(i%30)*3.86,y=5+Math.floor(i/30)*7;return Math.hypot(x-86,y-42)<23?'':`<circle cx="${x}" cy="${y}" r=".8" fill="currentColor" stroke="none"/>`})+`<circle cx="86" cy="42" r="21"/><path d="M101 57l13 14"/>`+seq(7,i=>`<circle cx="${86+Math.cos(i)*11*(i?1:0)}" cy="${42+Math.sin(i)*11*(i?1:0)}" r="4.2"/>`)),
+ deitado:sv(`<circle cx="30" cy="40" r="6"/><path d="M36 40h36M46 40l-12-13M46 40l-12 13M72 40l18-9M72 40l18 9"/>`+seq(46,()=>{const x=6+rq()*108,y=5+rq()*70;return Math.abs(y-40)<12&&x>20&&x<96?'':`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(3+rq()*4).toFixed(1)}" height="${(2+rq()*4).toFixed(1)}" transform="rotate(${(rq()*90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`})),
+ fileiras:sv(`<path d="M6 76V26l22-16 22 16v50M6 26h44"/>`+seq(48,i=>{const c=i%8,r=Math.floor(i/8),x=58+c*7.4,y=14+r*11;return r%2?`<circle cx="${x+2}" cy="${y+2}" r="2.2"/>`:`<rect x="${x}" y="${y}" width="4.4" height="4.4"/>`})+seq(10,i=>`<rect x="${10+(i%5)*7.4}" y="${50+Math.floor(i/5)*11}" width="4.4" height="4.4"/>`)),
+ retrato:sv(`<ellipse cx="52" cy="40" rx="30" ry="36" stroke-dasharray="3 2.4" stroke-width="3"/><path d="M30 76q22-16 44 0M44 30q8 6 16 0M40 46q12 10 24 0" stroke-dasharray="1.5 3" stroke-width="2"/>`+seq(40,()=>{const a=rq()*6.28,r=rq()*26;return `<rect x="${(52+Math.cos(a)*r).toFixed(1)}" y="${(40+Math.sin(a)*r*1.2).toFixed(1)}" width="2.4" height="1.8"/>`})+`<circle cx="104" cy="62" r="2.2"/><path d="M104 64v8M100 67h8M104 72l-3 6M104 72l3 6"/>`),
+ brincar:sv(`<path d="M12 76V10h96v66"/>`+seq(3,i=>`<path d="M${34+i*26} 10v${28+i%2*8}"/><circle cx="${34+i*26}" cy="${47+i%2*8}" r="9"/><circle cx="${34+i*26}" cy="${47+i%2*8}" r="4.5"/>`)),
+ labirinto:sv(`<path d="M8 74V6h104v68H22V20h76v40H36V34h48v12H50" stroke-width="3.2" stroke-dasharray="1 4.2"/><path d="M8 74V6h104v68H22V20h76v40H36V34h48v12H50" stroke-width=".6"/>`),
+ projecao:sv(`<path d="M6 8l52 34M6 8l88 22M6 8l96 58" stroke-dasharray="2 3" stroke-width=".8"/><rect x="2" y="4" width="8" height="8"/>`+seq(26,()=>{const x=54+rq()*52,y=30+rq()*40;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(rq()*16-8).toFixed(1)} ${(rq()*16-8).toFixed(1)} ${(rq()*18-9).toFixed(1)} ${(rq()*14-7).toFixed(1)}"/>`}))};
+const REFS=[['Tipologia','Bernd e Hilla Becher','grade','r1','https://www.metmuseum.org/exhibitions/listings/2022/becher/exhibition-objects','As 191 lixeiras, mesma moldura','Grades de fotografias do mesmo tipo de construção industrial, sempre no mesmo enquadramento e sob luz neutra.','O método: um único objeto, repetido até a diferença aparecer. A grade das lixeiras e o piso de bocas de lobo seguem essa regra.','Os Becher registram formas que vão desaparecer. Aqui o objeto é um equipamento público em uso, que falha todo dia, fotografado de passagem com o celular.'],
+['Acumulação','Arman, Poubelles e Accumulations','caixa','r2','https://www.artforum.com/events/arman-3-216803/','Escovas e pastas, 2020','Desde os anos 1960, lixo e objetos em série fechados em caixas e expostos como escultura.','O excesso do mesmo objeto como forma. As instalações da casa usam o mesmo princípio.','Em Arman a quantidade é a que cabe na caixa. Aqui ela é calculada: tem dono, data e número, e sai do tamanho de uma vida.'],
+['Contagem','Chris Jordan, Running the Numbers','pontos','r3','https://www.nevadaart.org/art/exhibitions/chris-jordan-running-the-numbers/','A conta de 40 anos','Estatísticas de consumo de um país transformadas em imagens gigantes, feitas de milhares de unidades.','O número como ponto de partida, e a decisão de mostrar cada unidade.','Jordan parte da estatística nacional e monta a imagem no computador. Aqui a estatística é de uma pessoa e os objetos são reais, coletados um a um.'],
+['Autorretrato com lixo','Gregg Segal, 7 Days of Garbage','deitado','r4','https://www.lensculture.com/articles/gregg-segal-7-days-of-garbage','Autorretrato sobre garrafas, 2020','Pessoas fotografadas de cima, deitadas sobre o lixo que produziram em uma semana.','O corpo deitado sobre o próprio descarte, visto de cima, com algum humor.','A escala passa de sete dias para 40 anos, e o retratado é o próprio autor, dentro da casa real dele.'],
+['Inventário doméstico','Song Dong, Waste Not','fileiras','r5','https://www.moma.org/calendar/exhibitions/960','A banheira, 2020','Mais de dez mil objetos guardados pela mãe do artista ao longo da vida, dispostos em fileiras em torno da estrutura da casa.','A casa como unidade de medida, e os cômodos desenhados no espaço da exposição.','Song Dong mostra o que foi guardado para não desperdiçar. Aqui se mostra o que foi jogado fora, reconstituído com catadores.'],
+['Resíduo e coautoria','Vik Muniz, Lixo Extraordinário','retrato','r6','https://time.com/3775724/portraits-with-purpose-vik-muniz-in-waste-land','Triagem na cooperativa','Retratos montados com material do aterro de Jardim Gramacho, em parceria com os catadores.','O trabalho com quem vive do resíduo, e a referência brasileira que o público reconhece.','Muniz transforma o lixo em imagem de outra coisa. Aqui o lixo continua sendo lixo: a imagem é o próprio volume.'],
+['Cena espanhola','Basurama','brincar','r7','https://www.consumer.es/?p=94830','Cata-bagulho','Coletivo de Madri que trabalha com resíduo desde 2001 e constrói equipamentos de uso público com material descartado.','O resíduo local como material e a oficina como parte da obra.','Basurama constrói para usar. Aqui o material fica exposto como evidência. É o parceiro natural para a conta local e as oficinas na Espanha.'],
+['Cena espanhola','Luzinterruptus','labirinto','r8','https://itsnicethat.com/news/luzinterruptus-art-310717','Sala 0 · o supermercado','Labirinto de garrafas plásticas iluminadas na Plaza Mayor de Madri, com o consumo de um mês no entorno.','A parede de embalagens que cerca o visitante, como no corredor do supermercado.','Lá o labirinto é o lixo de um bairro. Aqui o corredor é a compra, antes do lixo, e leva para dentro da casa.'],
+['Cena espanhola','Daniel Canogar','projecao','r9','https://ejournals.bc.edu/index.php/consecuencias/article/download/13581/10401/28139','Big Bang, Rio Pinheiros','Fotografia, projeção e instalação com material de desmanches e lixões desde os anos 1990.','A imagem do resíduo em escala de parede, numa sala escura.','Canogar trabalha com o resíduo eletrônico e a imagem construída. A sala do rio usa uma fotografia aérea direta, sem montagem.']];
+$('#refs').innerHTML=REFS.map(([k,n,d,im,u,cap,a,b,c])=>`<article><span class="k" style="color:#ffd60a">${k}</span><h4>${n}</h4><div class="pair"><div>${DG[d]}<small>Esquema da referência</small><a href="${u}" target="_blank" rel="noopener">Ver a obra na fonte ↗</a></div><div><button class="ph" data-lb><img loading="lazy" src="img/ref/${im}.jpg" alt="${cap}, de Alex Fisberg"></button><small>Tempos Descartáveis</small><span class="sm">${cap}</span></div></div><p>${a}</p><dl><dt>O que aproxima</dt><dd>${b}</dd><dt>O que diferencia</dt><dd>${c}</dd></dl></article>`).join('');
+
+const li=(a)=>a.map(([n,d])=>`<li><b>${n}</b><span>${d}</span></li>`).join('');
+$('#vbr').innerHTML=li([['Sesc São Paulo','Rede com entrada gratuita e exposições sempre ligadas a oficinas e debates. Encaixe forte para o educativo.'],['Museu do Amanhã, Rio de Janeiro','Já realizou o projeto “EnTenda o Lixo”. Tema alinhado à casa.'],['Farol Santander, São Paulo','Recebeu mostra de instalações feitas com quatro toneladas de plástico descartado.'],['CCBB São Paulo e Rio de Janeiro','Alvo original do projeto, por edital. Público amplo e itinerância entre sedes.'],['MuBE, São Paulo','O artista já participou de exposição do museu sobre clima, em 2021.'],['Unibes Cultural, Metrô de São Paulo e escolas','Destinos do formato compacto.']]);
+$('#veu').innerHTML=li([['PHotoESPAÑA 2027, Madri','Edição de 30 anos e do bicentenário da fotografia, prevista de maio a setembro. O Festival Off, em galerias, é a porta para o formato compacto. A convocatória Descubrimientos 2027 fechou em 15 de dezembro de 2026.'],['Getxophoto, País Basco','Festival que expõe no espaço público e aceita instalações. A edição de 2027 tem o tema “Marea” e sua chamada já fechou. Alvo para 2028.'],['Environmental Photography Award 2027','Prêmio da Fundação Príncipe Alberto II de Mônaco, com convocatória aberta e exposição em Madri. Inscrição de imagens das três séries.'],['La Casa Encendida, Madri','Centro que reúne cultura e meio ambiente na mesma programação. Já editou publicação do Basurama.'],['Matadero Madrid','Mantém linha de residências artísticas sobre meio ambiente, voltada a artistas residentes na Espanha. Caminho possível com parceiro local.'],['Portugal e França','A pesquisar com a curadoria. França é o país convidado do PHotoESPAÑA 2027.']]);
+
+const SRC=[['Abrelpe, Panorama 2022: 64 kg de resíduo plástico por pessoa por ano','https://diariodocomercio.com.br/?p=323479'],['WWF, 2019: 1 kg de lixo plástico por brasileiro por semana','https://forbes.com.br/last/2019/03/brasil-e-o-4o-maior-produtor-de-lixo-plastico/'],['Abrema, Panorama 2025: 384 kg de resíduo urbano por habitante por ano','https://movimentoeconomico.com.br/meio-ambiente/2025/12/08/producao-de-residuos-cresce-em-2024-e-destinacao-adequada-melhora/'],['Song Dong, Waste Not, MoMA','https://www.moma.org/calendar/exhibitions/960'],['Vik Muniz em Jardim Gramacho, Time','https://time.com/3775724/portraits-with-purpose-vik-muniz-in-waste-land'],['Portfólio de Alex Fisberg (arquivo do projeto) e alexfisberg.com','https://www.alexfisberg.com/'],['FotoDoc, “Tempos Descartáveis: Big Bang”, 13 jul. 2025','https://fotodoc.com.br/ensaio/tempos-descartaveis-big-bang/'],['Tratado global dos plásticos, INC-5.4 em março de 2027','https://meridianaffairs.org/research/plastics-treaty-road-to-inc-5-4'],['PHotoESPAÑA 2027, 30º aniversário e bicentenário','https://www.teatrofernangomez.es/actividades/photoespana27'],['PHotoESPAÑA 2027, datas previstas','https://www.esmadrid.com/en/whats-on/photoespana-madrid'],['Descubrimientos PHotoESPAÑA 2027','https://phe.es/programas/descubrimientos-photoespana-online/'],['Getxophoto 2027, open call “Marea”','https://www.recursosculturales.com/open-call-de-getxophoto/'],['Environmental Photography Award 2027','https://vidasana.org/concursos-environmental-photografy-award-abierta-la-convocatoria/'],['La Casa Encendida, programa anual','https://cdn.lacasaencendida.es/pdfs/lce-programa-anual.pdf'],['Matadero Madrid, residências de meio ambiente','https://www.mataderomadrid.org/sites/default/files/media/document/2026/02/Bases%20medioambiente%202026%20DEF.pdf'],['Basurama, entrevista','https://www.consumer.es/?p=94830'],['Luzinterruptus, labirinto de plástico em Madri','https://itsnicethat.com/news/luzinterruptus-art-310717'],['Daniel Canogar, estudo sobre a obra','https://ejournals.bc.edu/index.php/consecuencias/article/download/13581/10401/28139'],['Bernd e Hilla Becher, The Met','https://www.metmuseum.org/exhibitions/listings/2022/becher/exhibition-objects'],['Arman, Artforum','https://www.artforum.com/events/arman-3-216803/'],['Chris Jordan, Nevada Museum of Art','https://www.nevadaart.org/art/exhibitions/chris-jordan-running-the-numbers/'],['Gregg Segal, LensCulture','https://www.lensculture.com/articles/gregg-segal-7-days-of-garbage'],['Museu do Amanhã, “EnTenda o Lixo”','https://acervo.museudoamanha.org.br/conheca-nosso-acervo/exposicoes/2697/entenda-o-lixo-o-que-vem-pela-frente'],['Farol Santander, mostra com plástico descartado','https://catracalivre.com.br/gira/farol-santander-ganha-exposicao-feita-com-4-toneladas-de-plastico-descartado-mostra-elos/'],['Sesc São Paulo, exposições','https://www.abcdoabc.com.br/sesc-sp-oferece-exposicoes/']];
+$('#src').innerHTML=SRC.map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+
+// ---------- desenhos das instalações ----------
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const btl=(x,y,w,h,c,cap,rot,lab)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})"><rect x="${-w/2}" y="${-h}" width="${w}" height="${h*.78}" rx="${w*.28}" fill="${c}" stroke="#0003" stroke-width=".6"/><rect x="${-w*.22}" y="${-h*1.0-h*.12}" width="${w*.44}" height="${h*.16}" fill="${c}" stroke="#0003" stroke-width=".6"/><rect x="${-w*.27}" y="${-h*1.2}" width="${w*.54}" height="${h*.1}" fill="${cap}"/>${lab?`<rect x="${-w/2}" y="${-h*.72}" width="${w}" height="${h*.26}" fill="${lab}"/>`:''}</g>`;
+const heap=(n,x0,x1,yb,H,pal,o={})=>{let s='';const mid=(x0+x1)/2,half=(x1-x0)/2;for(let i=0;i<n;i++){const x=x0+rnd()*(x1-x0),e=1-((x-mid)/half)**2,y=yb-rnd()*H*Math.max(.12,e);const c=pal[Math.floor(rnd()*pal.length)];const w=(o.w||11)*(.8+rnd()*.5),h=(o.h||30)*(.75+rnd()*.5);s+=btl(x,y,w,h,c,o.cap?o.cap[Math.floor(rnd()*o.cap.length)]:'#333',o.up?(rnd()-.5)*24:(rnd()-.5)*170,o.lab?o.lab[Math.floor(rnd()*o.lab.length)]:'')}return s};
+const SH=['#e94e77','#2f6fd1','#f2c230','#7b5ea7','#f08a24','#3aa76d','#f1efe6','#111','#c23b3b','#58b9c9'], CL=['#e4eef2','#d6e6ec','#eef4f6'];
+const SVG={};
+sd=11;SVG.banheira=`<svg viewBox="0 0 300 170">${heap(70,24,276,92,62,SH,{cap:['#fff','#222','#f2c230']})}<path d="M6 86h288v10c0 34-24 56-58 56H64C30 152 6 130 6 96z" fill="#fbfaf6" stroke="#8d8a82" stroke-width="2.5"/><path d="M6 86h288v8H6z" fill="#e3e0d8"/><rect x="34" y="150" width="14" height="20" fill="#8d8a82"/><rect x="252" y="150" width="14" height="20" fill="#8d8a82"/></svg>`;
+sd=23;SVG.piaesc=`<svg viewBox="0 0 180 280"><circle cx="90" cy="48" r="46" fill="#dfe9ec" stroke="#4a2f22" stroke-width="5"/>${Array.from({length:130},()=>{const t=rnd(),x=90+(rnd()-.5)*150*t,y=70+t*96,a=rnd()*180,c=SH[Math.floor(rnd()*SH.length)];return `<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*22}" y2="${y+Math.sin(a)*22}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`}).join('')}<rect x="14" y="166" width="152" height="12" fill="#fbfaf6" stroke="#8d8a82"/><rect x="22" y="178" width="136" height="102" fill="#6a2f26"/><path d="M90 184v90" stroke="#3d1a15" stroke-width="2"/></svg>`;
+sd=31;SVG.piadet=`<svg viewBox="0 0 260 230">${heap(80,12,248,112,86,CL,{cap:['#2749c9','#fff','#f2c230'],lab:['#f2c230','#2749c9','#fff','#3aa76d'],w:12,h:34})}<rect x="4" y="108" width="252" height="12" fill="#1b1b1b"/><rect x="10" y="120" width="240" height="110" fill="#a4483d"/><path d="M130 126v98M70 126v98M190 126v98" stroke="#6f2c25" stroke-width="2"/></svg>`;
+sd=43;SVG.geladeira=`<svg viewBox="0 0 220 320"><rect x="8" y="6" width="120" height="308" rx="6" fill="#efeee9" stroke="#8d8a82" stroke-width="3"/>${[60,120,180,240,300].map(y=>`<path d="M14 ${y}h108" stroke="#b9b6ad" stroke-width="2"/>${heap(9,18,118,y-1,6,CL,{cap:['#2749c9','#d33','#fff'],up:1,w:10,h:44,lab:['#d33','#2749c9','']})}`).join('')}<path d="M128 10l70 20v270l-70 14z" fill="#f8f7f3" stroke="#8d8a82" stroke-width="3"/>${heap(34,96,218,314,44,CL,{cap:['#2749c9','#d33','#fff'],lab:['#d33','#2749c9',''],w:11,h:40})}</svg>`;
+sd=57;SVG.pet=`<svg viewBox="0 0 420 90">${heap(150,6,414,88,70,CL,{cap:['#d33','#d33','#222'],lab:['#d32020','#d32020',''],w:12,h:40})}</svg>`;
+sd=61;SVG.poste=`<svg viewBox="0 0 150 420"><rect x="58" y="0" width="34" height="420" fill="#f4f3ef" stroke="#8d8a82" stroke-width="2"/><rect x="58" y="0" width="34" height="170" fill="#8f8c83"/>${heap(16,30,122,214,34,['#7b5ea7','#9ccf5a','#f1efe6','#d33','#2f6fd1','#f2c230'],{w:22,h:20,cap:['#0000']})}<path d="M30 210h90l-7 118H37z" fill="#21493a"/><g fill="#0d241b">${Array.from({length:15},(_,i)=>`<rect x="${42+(i%5)*15}" y="${230+Math.floor(i/5)*28}" width="7" height="7"/>`).join('')}</g><ellipse cx="34" cy="404" rx="26" ry="15" fill="#1b1b1b"/><rect x="100" y="388" width="40" height="32" fill="#c8a46a"/></svg>`;
+SVG.pilha=`<svg viewBox="0 0 260 200"><g stroke="#0004">${[[60,165,56,34,'#1b1b1b'],[150,168,62,32,'#2d6fb3'],[224,174,34,24,'#c45a2a'],[100,118,52,34,'#4a90d9'],[178,116,46,32,'#1b1b1b'],[136,70,42,30,'#2d6fb3'],[72,74,28,22,'#333'],[120,30,30,22,'#1b1b1b']].map(([x,y,a,b,c])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/><path d="M${x-4} ${y-b}l4-10 5 9" fill="none" stroke="${c}" stroke-width="4"/>`).join('')}</g></svg>`;
+SVG.grelha=`<svg viewBox="0 0 280 70"><path d="M34 8h212l34 62H0z" fill="#3a3c38"/><path d="M46 14h188l26 48H20z" fill="#9fb8c4" opacity=".6"/>${Array.from({length:10},(_,i)=>`<path d="M${58+i*19} 14L${38+i*23} 62" stroke="#1d1d1d" stroke-width="6"/>`).join('')}<circle cx="104" cy="40" r="6" fill="#e0b84a"/><rect x="164" y="32" width="18" height="8" fill="#eee"/></svg>`;
+SVG.triagem=`<svg viewBox="0 0 280 170"><rect x="8" y="40" width="264" height="12" fill="#8a6a45"/><rect x="18" y="52" width="9" height="118" fill="#6b5236"/><rect x="253" y="52" width="9" height="118" fill="#6b5236"/>${['#2c6fd1','#d7262e','#2e9a46','#f2c230'].map((c,i)=>`<rect x="${40+i*54}" y="98" width="42" height="72" fill="${c}"/>`).join('')}<circle cx="70" cy="30" r="9" fill="#9ccf5a"/><rect x="130" y="22" width="24" height="18" fill="#c8a46a"/><rect x="190" y="14" width="10" height="26" rx="3" fill="#e4eef2" stroke="#0003"/></svg>`;
+const shelf=(seed,w,h,rows,par)=>{sd=seed;const rh=h/rows;let d='',r='';for(let i=0;i<rows;i++){const c=SH[Math.floor(rnd()*SH.length)],c2=['#fff','#222','#f2c230','#d33'][Math.floor(rnd()*4)],bw=rh*(.26+rnd()*.2),id='sp'+seed+'_'+i,ph=rh*.8;d+=`<pattern id="${id}" width="${bw.toFixed(1)}" height="${rh}" patternUnits="userSpaceOnUse"><rect x="${(bw*.1).toFixed(1)}" y="${(rh*.26).toFixed(1)}" width="${(bw*.8).toFixed(1)}" height="${(ph*.74).toFixed(1)}" rx="${(bw*.16).toFixed(1)}" fill="${c}"/><rect x="${(bw*.34).toFixed(1)}" y="${(rh*.12).toFixed(1)}" width="${(bw*.32).toFixed(1)}" height="${(rh*.16).toFixed(1)}" fill="${c2}"/><rect x="${(bw*.1).toFixed(1)}" y="${(rh*.48).toFixed(1)}" width="${(bw*.8).toFixed(1)}" height="${(rh*.2).toFixed(1)}" fill="${c2}" opacity=".85"/></pattern>`;r+=`<rect x="0" y="${i*rh}" width="${w}" height="${rh}" fill="url(#${id})"/><rect x="0" y="${(i+1)*rh-rh*.07}" width="${w}" height="${rh*.07}" fill="#5a4630"/>`}return `<svg viewBox="0 0 ${w} ${h}" ${par?'':'preserveAspectRatio="none"'}><rect width="${w}" height="${h}" fill="#241a12"/><defs>${d}</defs>${r}</svg>`};
+SVG.gondola=shelf(5,210,300,9,1);
+SVG.piso=`<svg viewBox="0 0 300 60"><path d="M40 4h220l40 56H0z" fill="#55554f"/>${[0,1,2,3,4].map(i=>`<path d="M${40+i*44} 4L${i*60} 60M${0+i*0} 0" stroke="#2b2b29" stroke-width="2"/>`).join('')}<path d="M20 32h260" stroke="#2b2b29" stroke-width="2"/>${[[70,14],[150,14],[230,14],[50,42],[150,42],[250,42]].map(([x,y])=>`<rect x="${x-12}" y="${y-5}" width="24" height="12" fill="#1d1d1d"/>`).join('')}</svg>`;
+SVG.pessoa=`<svg class="p" viewBox="0 0 40 130"><circle cx="20" cy="11" r="10" fill="#77756d"/><path d="M5 28h30l-3 54h-5l-2 48H15l-2-48H8z" fill="#77756d"/></svg>`;
+
+// ---------- salas ----------
+const cap=f=>{const d=dt(f);if(d)return d;const c=CASA.find(x=>'casa2/'+x[0]===f);return c?c[3]+' · 2020':f.startsWith('rio/')?'Big Bang · Rio Pinheiros':''};
+const ROOMS=[
+{t:'O supermercado',lot:'Sala 0 · a compra',narrow:1,walls:[
+ {n:'A gôndola',shelf:71,x:'O percurso começa num corredor estreito de supermercado. Dos dois lados, prateleiras até o teto com centenas de produtos iguais, alinhados de frente. Ao fundo, a porta para a casa.'},
+ {n:'Higiene',shelf:83,x:'Shampoos, sabonetes e pastas de dente em fileiras idênticas. São os mesmos produtos que reaparecem, vazios, na banheira da sala seguinte.'},
+ {n:'Leve 3, pague 2',pan:'merc',x:'Parede de entrada, com o único texto da sala.'},
+ {n:'Limpeza e bebidas',shelf:97,x:'Detergentes, desinfetantes e garrafas. O paredão dá a medida do consumo antes de qualquer número.'}],
+ inst:{}},
+{t:'A conta e o banheiro',lot:'Sala 1 · a casa',walls:[
+ {n:'O banheiro',ph:['casa2/banheira-frascos','casa2/escovas-espelho','casa2/banheira-pes','casa2/escovas-chao'],x:'O percurso começa no cômodo mais íntimo. São 960 embalagens de shampoo, 480 tubos de pasta e 170 escovas, a conta de 40 anos. À frente da parede, a banheira real repete a fotografia.'},
+ {n:'Escovas e pastas',ph:['casa2/escovas-close','casa2/escovas-infantis','casa2/pastas-close','casa2/escovas-autorretrato'],x:'Os detalhes mostram marcas, cores e escovas infantis. O autorretrato no espelho põe o artista dentro da conta.'},
+ {n:'Não existe fora',pan:'intro',x:'Texto de abertura na parede de entrada. O visitante lê a premissa antes de se virar para o banheiro.'},
+ {n:'A conta',pan:'nums',x:'A planilha de 2020 em escala de parede, ao lado da nova conta de 40 anos. Uma estação convida o visitante a calcular a sua.'}],
+ inst:{banheira:[.5,.3,.3],piaesc:[.86,.5,.12]},zones:[['Banheiro',.32,.06,.97,.7],['Escritório',.03,.2,.28,.7]]},
+{t:'A cozinha e as garrafas',lot:'Sala 2 · a casa',walls:[
+ {n:'A cozinha',ph:['casa2/buchas-bancada','casa2/detergentes-janela','casa2/bucha-mao','casa2/detergentes-torneira'],x:'Buchas e detergentes soterram a pia de casa. A instalação refaz a bancada com as embalagens em volume real.'},
+ {n:'Na geladeira',ph:['casa2/pet-close','casa2/pet-cooperativa'],x:'As garrafas ocupam o que seria o lugar da comida. A geladeira aberta transborda para o piso.'},
+ {n:'De casa para a rua',pan:'ponte',x:'Parede de passagem. O consumo de casa segue para a calçada.'},
+ {n:'9.600 garrafas',ph:['casa2/pet-deitado'],xl:1,x:'O autorretrato sobre as garrafas PET em grande formato, diante de um piso de garrafas onde o visitante pode se deitar para a própria foto.'}],
+ inst:{piadet:[.34,.3,.2],geladeira:[.86,.36,.13],pet:[.2,.72,.34]},zones:[['Cozinha',.06,.06,.97,.52],['Quarto',.03,.6,.6,.97]]},
+{t:'Transbordo',lot:'Sala 3 · a rua',piso:1,walls:[
+ {n:'I · Transbordo',grid:TRANS.map(f=>'padrao/'+f),x:'Quarenta lixeiras de São Paulo, fotografadas entre 2023 e 2026 no mesmo enquadramento e montadas em grade. Muda o dia e o lugar, e a cena se repete.'},
+ {n:'Fora do padrão',ph:['detalhe/20230814_125150','detalhe/20240126_120431','detalhe/20240209_191117','detalhe/20260322_125747'],x:'As exceções da tipologia: a lixeira caída, a vista de cima, a lixeira vermelha.'},
+ {n:'A rua',pan:'rua',x:'Texto de abertura do segundo movimento.'},
+ {n:'Em escala real',ph:['20260319_153646','20260406_091512','20260430_115630'],x:'Três imagens ampliadas até o tamanho real de uma lixeira de rua.'}],
+ inst:{poste:[.5,.4,.09]}},
+{t:'Ensacado e acúmulo, sobre as bocas de lobo',lot:'Sala 4 · a rua',piso:1,walls:[
+ {n:'II · Ensacado',ph:['w/ens'],xl:1,cnt:'153 fotografias em grade · toque para ampliar',x:'Saquinhos de cocô de cachorro deixados na calçada. Pequenas manchas de cor sobre o cinza. Sob os pés, o piso de bocas de lobo continua.'},
+ {n:'IV · Acúmulo',ph:['w/acu'],xl:1,cnt:'147 fotografias em grade · toque para ampliar',x:'Pilhas de sacos nas esquinas, em grade. No canto, uma montanha real mais alta que um adulto.'},
+ {n:'Para onde vai',pan:'agua',x:'A legenda mostra o caminho da água da chuva: da boca de lobo ao córrego, do córrego ao rio.'},
+ {n:'III · Boca de lobo',pan:'chao',x:'A série III não está na parede. Ela é o chão destas duas salas: o visitante pisa nas grelhas fotografadas e vê os próprios pés ao lado dos do artista.'}],
+ inst:{pilha:[.84,.3,.2]}},
+{t:'O rio',lot:'Sala 5 · o rio',dark:1,walls:[
+ {n:'Big Bang',ph:['rio/big-bang-1'],xl:1,x:'A sala final é escura. Uma única imagem aérea do Rio Pinheiros ocupa a parede inteira e parece uma nebulosa.'},
+ {n:'Arquipélagos',ph:['rio/big-bang-2','rio/big-bang-5','rio/big-bang-4'],x:'Ilhas de espuma e detrito vistas do alto.'},
+ {n:'E agora',pan:'fim',x:'Saída pelo núcleo educativo, com a mesa de triagem e as quatro perguntas.'},
+ {n:'Reflexos',ph:['rio/big-bang-3','rio/big-bang-6','rio/big-bang-7'],x:'Garrafas e galhos à deriva no reflexo do céu.'}],
+ inst:{triagem:[.5,.74,.2]}}];
+const SPAL={banheira:SH,piaesc:SH,piadet:CL,geladeira:CL,pet:CL};
+sd=101;ROOMS.forEach(r=>{r.spill=[];if(!r.zones)return;for(const[k,[x,y,w]]of Object.entries(r.inst)){const pal=SPAL[k]||CL;for(let i=0;i<34;i++){const a=rnd()*6.283,d=.03+rnd()*rnd()*.3;r.spill.push([Math.min(.98,Math.max(.02,x+Math.cos(a)*(d+w/3))),Math.min(.97,Math.max(.03,y+Math.sin(a)*d*1.6)),pal[Math.floor(rnd()*pal.length)],rnd()*360,k==='piaesc'])}}});
+const INAME={banheira:'Banheira',piaesc:'Pia de escovas',piadet:'Bancada de detergentes',geladeira:'Geladeira',pet:'Mar de garrafas',poste:'Postes',gondola:'Gôndolas',piso:'Piso de bocas de lobo',pilha:'Montanha de sacos',triagem:'Triagem'};
+const PAN={intro:`<div class="pan"><h5>Não existe fora</h5><p>Tudo o que jogamos fora continua em algum lugar. Esta exposição segue o caminho de volta: da casa para a rua, da rua para o rio.</p></div>`,
+ nums:`<div class="pan k"><h5>A conta</h5><div class="ng">${NUMS.slice(0,8).map(([n,t])=>`<div><b>+${fmt(n)}</b><span>${t}</span></div>`).join('')}</div></div>`,
+ ponte:`<div class="pan"><h5>De casa para a rua</h5><p>O saco fechado sai pela porta. Daqui em diante ele é de todo mundo.</p></div>`,
+ rua:`<div class="pan"><h5>A rua</h5><p>Quatro tipologias do descarte em São Paulo, fotografadas a pé entre 2023 e 2026.</p></div>`,
+ agua:`<div class="pan k"><h5>Para onde vai</h5><p>Boca de lobo → galeria → córrego → rio. Em São Paulo, o caminho termina no Pinheiros e no Tietê.</p></div>`,
+ merc:`<div class="pan"><h5>Leve 3, pague 2</h5><p>Tudo o que está nestas prateleiras vai durar mais do que quem compra.</p></div>`,
+ chao:`<div class="pan k"><h5>Olhe para baixo</h5><p>III · Boca de lobo. A série é o piso desta sala.</p></div>`,
+ fim:`<div class="pan"><h5>E agora?</h5><p>Não é descartável? Não é reciclável? Não é barato? Não existe jogar fora?</p></div>`};
+const DIRS=['norte','leste','sul','oeste'];
+
+function hang(w,side){
+ let h=`<div class="wt">${w.n}</div>`;
+ if(w.shelf) return `<div class="shelf">${shelf(w.shelf,900,560,9)}</div>`;
+ if(w.pan) return h+`<div class="hang">${PAN[w.pan]}</div>`+(side===2?'':'');
+ if(w.grid) return h+`<div class="hang grid">${w.grid.map(f=>`<div class="fr" data-f="${f}"><img src="${P(f)}" alt="" loading="lazy"></div>`).join('')}</div>`;
+ return h+`<div class="hang">${w.ph.map(f=>`<div class="fr${w.xl?' xl':LAND.has(f)?' l':''}" data-f="${f}"><img src="${P(f)}" alt="" loading="lazy"></div>`).join('')}</div>`;
+}
+function mount(stage,onPick){
+ const box=stage.querySelector('.box');let R=0,C=0;
+ function draw(){
+  const SW=stage.clientWidth;if(!SW)return;const room=ROOMS[R],ws=room.walls,nw=!!room.narrow;box.style.inset=nw?'0 30%':'0';stage.style.background=nw?'#0c0c0c':'';const W=nw?SW*.4:SW,D=Math.round(W*(nw?2:.6));
+  stage.style.perspective=Math.round(SW*.8)+'px';stage.style.perspectiveOrigin='50% 46%';
+  const dark=!!room.dark,casa=!!room.zones;stage.style.setProperty('--wall',dark?'#232322':'#f6f5f1');stage.style.setProperty('--wall2',dark?'#161615':'#e6e4de');stage.style.setProperty('--floor',dark?'#2e2e2b':casa?'#2a2a28':'#b9b6ad');stage.style.setProperty('--ink',dark?'#f3f2ec':'#0d0d0d');
+  const rel=(x,y)=>C===0?[x-.5,1-y]:C===1?[y-.5,x]:C===2?[.5-x,y]:[.5-y,1-x];
+  let o='';for(const[k,[x,y,w]]of Object.entries(room.inst)){const[fx,dp]=rel(x,y);if(dp<.14)continue;o+=`<div class="obj pick" data-i="${k}" style="left:${(fx+.5)*W-w*W/2}px;width:${w*W}px;transform:translateZ(${-dp*D*.95}px)">${SVG[k]}</div>`}
+  const fl=(x,y)=>{const[fx,dp]=rel(x,y);return[(fx+.5)*W,(1-dp*.95)*D]};
+  let z='';for(const[n,x0,y0,x1,y1]of room.zones||[]){const[ax,ay]=fl(x0,y0),[bx,by]=fl(x1,y1);z+=`<div class="zone" style="left:${Math.min(ax,bx).toFixed(1)}px;top:${Math.min(ay,by).toFixed(1)}px;width:${Math.abs(ax-bx).toFixed(1)}px;height:${Math.abs(ay-by).toFixed(1)}px"><span>${n}</span></div>`}
+  if(room.spill.length){const u=W/100;z+=`<svg class="spill" viewBox="0 0 ${W} ${D}" aria-hidden="true">${room.spill.map(([x,y,c,r,thin])=>{const[px,py]=fl(x,y);return thin?`<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${(u*2.6).toFixed(1)}" height="${(u*.4).toFixed(1)}" rx="${(u*.2).toFixed(1)}" fill="${c}" transform="rotate(${r|0} ${px.toFixed(1)} ${py.toFixed(1)})"/>`:btl(px,py,u*1.3,u*3.6,c,'#fff',r,'')}).join('')}</svg>`}
+  box.innerHTML=`<div class="pl ceil" style="height:${D}px"></div><div class="pl floor" style="height:${D}px${room.piso?`;background:url(img/piso.jpg) 0 0/${(W*.5).toFixed(0)}px auto`:nw?';background:#d9d6cc':''}">${z}</div>
+   <div class="pl left" style="width:${D}px">${hang(ws[(C+3)%4])}</div><div class="pl right" style="width:${D}px">${hang(ws[(C+1)%4])}</div>
+   <div class="pl back" style="transform:translateZ(${-D}px)">${hang(ws[C])}${C===2?'<div class="door"></div>':''}</div>${o}
+   <div class="obj" style="left:${W*.7}px;width:${W*.045}px;transform:translateZ(${-D*.42}px)">${SVG.pessoa.replace('class="p" ','')}</div>`;
+ }
+ stage.addEventListener('click',e=>{const f=e.target.closest('.fr');if(f)openLb(P(f.dataset.f),cap(f.dataset.f));const i=e.target.closest('.pick');if(i&&onPick)onPick(i.dataset.i)});
+ const watch=new ResizeObserver(draw);watch.observe(stage);
+ return{go(r,c){R=r;C=c;draw()}};
+}
+
+// planta
+{const PW=[96,212,212,212,212,212],PM=[30,110,110,100,100,80],PN=['Mercado','A conta','A cozinha','Transbordo','A rua','O rio'];let px=8;
+$('#plan').innerHTML=ROOMS.map((r,i)=>{const x=px,w=PW[i];px+=w+8;const dk=r.dark,k=Object.keys(r.inst),leg=r.narrow?['Gôndolas até o teto']:r.piso?[...k.map((q,j)=>'ABC'[j]+' · '+INAME[q]),'Piso de bocas de lobo']:k.map((q,j)=>'ABC'[j]+' · '+INAME[q]);
+ return `<rect x="${x}" y="40" width="${w}" height="200" fill="${dk?'#1b1b1b':r.zones?'#2a2a28':r.piso?'#8d8b84':'var(--soft)'}" stroke="var(--ink)" stroke-width="4"/><rect x="${x+w-3}" y="118" width="14" height="44" fill="var(--bg)"/>${r.narrow?[0,1].map(q=>`<rect x="${x+6+q*(w-30)}" y="46" width="18" height="188" fill="#ffd60a" stroke="#0d0d0d" stroke-width="2"/>`).join(''):''}${r.piso?Array.from({length:5},(_,q)=>`<path d="M${x+(q+1)*w/6} 42v196" stroke="#0d0d0d55"/>`).join('')+[1,2,3].map(q=>`<path d="M${x+2} ${40+q*50}h${w-4}" stroke="#0d0d0d55"/>`).join(''):''}${(r.zones||[]).map(([n,x0,y0,x1,y1])=>`<rect x="${x+x0*w}" y="${96+y0*130}" width="${(x1-x0)*w}" height="${(y1-y0)*130}" fill="none" stroke="#f3f2ec" stroke-width="2"/><text x="${x+x1*w-5}" y="${96+y0*130+14}" text-anchor="end" font-size="13" font-weight="800" style="font-stretch:62%;text-transform:uppercase;fill:#f3f2ec">${n}</text>`).join('')}<text x="${x+2}" y="30" font-size="${r.narrow?15:19}" style="font-family:var(--lot);font-weight:900">${(r.narrow?'Sala 0':r.lot).toUpperCase()}</text><text x="${x+(r.narrow?30:14)}" y="72" font-size="${r.narrow?0:23}" font-weight="900" style="font-stretch:62%;text-transform:uppercase;${dk||r.zones?'fill:#f3f2ec':''}">${PN[i]}</text>${Object.entries(r.inst).map(([q,[ix,iy]],j)=>`<circle cx="${x+ix*w}" cy="${96+iy*130}" r="14" fill="#ffd60a" stroke="#0d0d0d" stroke-width="2.5"/><text x="${x+ix*w}" y="${102+iy*130}" text-anchor="middle" font-size="16" font-weight="800" style="fill:#0d0d0d">${'ABC'[j]}</text>`).join('')}${leg.map((t,j)=>`<text x="${x+2}" y="${264+j*20}" font-size="${r.narrow?12.5:15}" style="fill:var(--mut)">${r.narrow?t.replace(' até o teto',''):t}</text>`).join('')}<text x="${x+w-12}" y="228" text-anchor="end" font-size="15" style="fill:${dk||r.zones?'#a9a8a0':r.narrow?'#0000':'#0d0d0d'}">~${PM[i]} m²</text>`}).join('')+`<path d="M24 340H1150" stroke="var(--ink)" stroke-width="3"/><path d="M1150 330l22 10-22 10z" fill="var(--ink)"/><text x="24" y="364" font-size="17">Entrada pelo supermercado</text><text x="1176" y="364" font-size="17" text-anchor="end">Saída pelo educativo</text><rect x="0" y="118" width="14" height="44" fill="var(--bg)"/>`;}
+
+// mockups estáticos
+const RD=[[3,'Três paredes com as 191 lixeiras em grade, postes com lixeiras reais que transbordam e o piso de bocas de lobo sob os pés.'],
+[0,'Corredor de 2,7 m de largura com gôndolas até o teto e milhares de embalagens iguais. Ao fundo, a porta para a casa.'],
+[1,'Os cômodos riscados no chão. A banheira transborda de frascos e a conta de 40 anos ocupa a parede.'],
+[2,'9.600 garrafas PET avançam sobre o quarto. A geladeira e a bancada da cozinha transbordam para fora das linhas.'],
+[4,'A montanha de sacos no canto, a mesa com os 153 saquinhos alinhados e as duas séries em grade.'],
+[5,'Sala escura com uma única projeção do Rio Pinheiros, refletida num piso de água rasa onde boiam garrafas.']];
+$('#rend').innerHTML=RD.map(([i,c])=>{const r=ROOMS[i];return `<figure><button class="ph" data-lb><img loading="lazy" src="img/sala/sala${i}.jpg" alt="Simulação 3D da ${r.lot}: ${c}"></button><figcaption><div><b>${r.lot} · ${r.t}</b><a href="#visita" data-room="${i}">Entrar na visita →</a></div><span>${c}</span></figcaption></figure>`}).join('');
+
+// fichas
+const F=[['gondola','Gôndolas','Sala 0','s/gon/'+FX.gon[0],'Corredor de supermercado com prateleiras dos dois lados até o teto e milhares de embalagens iguais alinhadas.','2,7 × 12 m','','inst_gondola'],
+['banheira','Banheira','Sala 1','casa2/banheira-frascos','Banheira de segunda mão cheia de embalagens de shampoo, condicionador e sabonete, que transbordam pelo piso.','2,2 × 1,2 m','960 embalagens (2020: 820)','inst_banheira'],
+['piaesc','Pia de escovas','Sala 1','casa2/escovas-espelho','Pia com uma pilha de escovas e tubos de pasta de dente caindo para o chão.','1,0 × 0,8 m','480 tubos e 170 escovas (2020: 410 e 145)','inst_pia'],
+['piadet','Bancada de detergentes','Sala 2','casa2/detergentes-janela','Bancada de cozinha soterrada por embalagens de detergente e buchas.','2,6 × 0,8 m','480 embalagens e 480 buchas (2020: 410 e 410)','inst_bancada'],
+['geladeira','Geladeira','Sala 2','casa2/pet-close','Geladeira aberta, lotada de garrafas que transbordam para o piso. Segue o desenho do artista.','1,5 × 1,5 m','','inst_geladeira'],
+['pet','Mar de garrafas','Sala 2','casa2/pet-deitado','Área de garrafas PET que sobe até a parede. O visitante se deita na borda para refazer o autorretrato.','6,0 × 5,0 m','9.600 garrafas PET (2020: 8.160)','inst_pet'],
+['poste','Postes','Sala 3','s/lix/20260319_153646','Cinco postes com a lixeira verde municipal. Enchem com o descarte dos visitantes e não são esvaziados.','ø 1,5 m cada','','inst_poste'],
+['piso','Piso de bocas de lobo','Salas 3 e 4','s/boca/'+FX.boca[2],'As 80 fotografias alinhadas da série III, impressas em placas quadradas de 60 cm, cobrindo o chão das salas da rua.','~200 m²','555 placas','inst_piso'],
+['pilha','Montanha de sacos','Sala 4','s/acu/'+FX.acu[30],'Sacos de lixo com material limpo, lacrados e empilhados no canto da sala até passar da altura de um adulto.','5,0 × 4,0 m, 3 m de altura','cerca de 300 sacos','inst_pilha'],
+['mesa','Mesa dos saquinhos','Sala 4','s/ens/'+FX.ens[19],'Um saquinho para cada fotografia da série II, alinhados como espécimes numa mesa longa e branca.','5,0 × 0,7 m','153 saquinhos','inst_mesa'],
+['rio','Projeção do rio','Sala 5','rio/big-bang-1','Uma única imagem aérea do Rio Pinheiros em projeção de parede inteira, refletida num espelho d’água raso.','10 × 5,6 m','','sala5'],
+['triagem','Triagem','Saída','s/tri/'+FX.tri[2],'Mesa de separação de resíduos limpos para oficinas, conduzida com cooperativas.','2,4 × 0,9 m','','']];
+$('#fichas').innerHTML=F.map(([k,n,sl,ref,d,dim,q,im])=>`<article class="ficha"><div class="shot"><button class="ph" data-lb><img loading="lazy" src="${im?'img/sala/'+im+'.jpg':P(ref)}" alt="${im?'Simulação 3D da instalação':'Fotografia de referência para'} ${n}"></button></div><div class="ref"><button class="ph" data-lb><img loading="lazy" src="${P(ref)}" alt="Fotografia do artista que dá origem à instalação ${n}"></button><div><span class="lot">${sl}</span><h4>${n}</h4></div></div><div class="tx"><p class="sm">${d}</p><dl><dt>Área</dt><dd>${dim}</dd>${q?`<dt>40 anos</dt><dd>${q}</dd>`:''}</dl></div></article>`).join('');
+
+// ---------- visita virtual ----------
+const V=$('#visita'),vs=mount($('#vstage'),k=>{pick=k;info()});let vr=0,vc=0,pick=null;
+$('#vrooms').innerHTML=ROOMS.map((r,i)=>`<button type="button" data-r="${i}" data-n="${i}" id="vr${i}">Sala ${i}</button>`).join('');
+function info(){const r=ROOMS[vr],w=r.walls[vc];
+ $('#vinfo').innerHTML=`<span class="lot">${r.lot} · parede ${DIRS[vc]} · ${vr*4+vc+1}/${ROOMS.length*4}</span><h3>${w.n}</h3><p>${w.x}</p>${pick&&r.inst[pick]?`<p><b>Instalação: ${INAME[pick]}.</b> ${F.find(f=>f[0]===pick)[4]}</p>`:''}<ul><li>${w.cnt?w.cnt:w.grid?w.grid.length+' fotografias em grade':w.shelf?'Gôndola do piso ao teto':w.ph?w.ph.length+(w.ph.length>1?' fotografias':' fotografia')+' · toque para ampliar':'Texto de parede'}</li><li>Instalações na sala: ${[...Object.keys(r.inst).map(k=>INAME[k]),...(r.narrow?['Gôndolas']:[]),...(r.piso?['Piso de bocas de lobo']:[])].join(', ')}</li></ul>`;
+ document.querySelectorAll('#vrooms button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===vr));
+ $('#vnext').textContent=vr===ROOMS.length-1&&vc===3?'Recomeçar ↺':vc===3?'Próxima sala →':'Seguir →'}
+function vgo(r,c){const NR=ROOMS.length;vr=(r+NR)%NR;vc=(c+4)%4;pick=null;vs.go(vr,vc);info()}
+const step=d=>{const T=ROOMS.length*4;let n=vr*4+vc+d;n=(n+T)%T;vgo(Math.floor(n/4),n%4)};
+$('#vnext').onclick=()=>step(1);$('#vprev').onclick=()=>step(-1);
+$('#vrooms').onclick=e=>{const b=e.target.closest('button');if(b)vgo(+b.dataset.r,0)};
+let startRoom=0;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-room]');if(a)startRoom=+a.dataset.room});
+function route(){const on=location.hash==='#visita';V.hidden=!on;document.body.style.overflow=on?'hidden':'';if(on){requestAnimationFrame(()=>{vgo(startRoom,0);startRoom=0;$('#vnext').focus()})}}
+$('#vclose').onclick=()=>{location.hash='#expografia'};
+addEventListener('hashchange',route);route();
+addEventListener('keydown',e=>{if(!$('#lb').hidden){if(e.key==='Escape')closeLb();return}if(V.hidden)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')$('#vclose').click()});
+
+// ---------- ampliar ----------
+let last=null;
+const ZC={lix:[510,680],boca:[640,640],bocax:[640,640],ens:[600,600],acu:[600,600],cat:[720,480],tri:[720,480],avu:[560,560],can:[560,560]};
+function openZ(ser,i,n,c){const k=Math.floor(i/20),j=i%20,rows=Math.ceil(Math.min(20,n-k*20)/5),[w,h]=ZC[ser],t=$('#lbt');t.style.setProperty('--a',w/h);t.style.backgroundImage=`url(img/z/${ser}_${k}.jpg)`;t.style.backgroundSize=`500% ${rows*100}%`;t.style.backgroundPosition=`${(j%5)/4*100}% ${rows>1?Math.floor(j/5)/(rows-1)*100:0}%`;t.setAttribute('aria-label',c);t.hidden=false;$('#lbi').hidden=true;$('#lbc').textContent=c;$('#lb').hidden=false;$('#lbx').focus()}
+function openLb(src,c){$('#lbt').hidden=true;$('#lbi').hidden=false;$('#lbi').src=src;$('#lbi').alt=c;$('#lbc').textContent=c;$('#lb').hidden=false;$('#lbx').focus()}
+function closeLb(){$('#lb').hidden=true;if(last)last.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(!b)return;last=b;if(b.dataset.z){openZ(b.dataset.z,+b.dataset.i,+b.dataset.n,b.getAttribute('aria-label'));return}const im=b.querySelector('img'),fc=b.closest('figure')?.querySelector('figcaption');openLb(im.src,(fc?fc.textContent+' · ':'')+im.alt)});
+$('#lbx').onclick=closeLb;$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+}
+</script>
+</body></html>
